@@ -1,0 +1,2600 @@
+# Working Directory ----
+
+getwd()
+
+setwd("C:/Users/justin9/Box/QUBS_Bass_Files/Justin's_QUBS_Files/Long Term Angling Impact Study (Thesis)/R Analyses")
+
+
+# Packages ----
+
+install.packages("dplyr")
+install.packages("tidyverse")
+install.packages("ggplot2")
+install.packages("car")
+install.packages("scales")
+install.packages("ggh4x")
+install.packages("emmeans")
+install.packages("lme4")
+install.packages("lmerTest")
+install.packages("MuMIn")
+install.packages("cowplot")
+install.packages("gcookbook")
+install.packages("multcomp")
+install.packages("multcompView")
+install.packages("styler")
+install.packages("rstatix")
+install.packages("Rmisc")
+install.packages("ordinal")
+install.packages("AER")
+
+library(readr)
+library(dplyr)
+library(tidyverse)
+library(ggplot2)
+library(car)
+library(scales)
+library(ggh4x)
+library(emmeans)
+library(lmerTest)
+library(lme4)
+library(MuMIn)
+library(cowplot)
+library(gcookbook)
+library(multcomp)
+library(multcompView)
+library(styler)
+library(rstatix)
+library(Rmisc)
+library(ordinal)
+library(AER)
+
+citation()
+
+citation("stats")
+packageVersion("stats")
+
+citation("lme4")
+packageVersion("lme4")
+
+citation("car")
+packageVersion("car")
+
+R.version
+
+# Import Data ----
+
+Data_2024 <- read_csv("Data_2024(1).csv", col_types = cols(Totals = col_integer(), 
+                                                           Year = col_factor(levels = c("2024")), 
+                                                           Counted = col_factor(levels = c("Y")), 
+                                                           Date = col_date(format = "%m/%d/%Y"), 
+                                                           Lake = col_factor(levels = c("Opinicon", 
+                                                                                        "Charleston", "Millers", "Long")), 
+                                                           Site = col_factor(levels = c("Bridge End North", 
+                                                                                        "Bridge End South", "Deadlock Bay", 
+                                                                                        "Democrat", "Eight Acre", "Falls End North", 
+                                                                                        "Falls End South", "Goat Island", 
+                                                                                        "Hoffman Island", "Huckleberry Island", 
+                                                                                        "Hughson Island", "NE Fisher", "NW Fisher", 
+                                                                                        "SE Fisher", "SW Fisher", "Osprey", 
+                                                                                        "Pond", "Sheep Island", "Snake Island", 
+                                                                                        "To Boat", "To Dock: Far", "To Dock: Near", "Boathouse Cove",
+                                                                                        "Buck", "Bullhead Point", "Campsite 51", "Coveys Gap",
+                                                                                        "Deer Island", "Henrys Cove", "La Rose Bay", "Larkin Bay",
+                                                                                        "North of Skycroft", "Telephone Bay")), 
+                                                           Species = col_factor(levels = c("LMB", 
+                                                                                           "SMB")), Sex = col_factor(levels = c("M")), 
+                                                           Nest_Tag = col_integer(), Depth = col_number(), 
+                                                           Visual_TL = col_integer(), Spawn = col_date(format = "%m/%d/%Y"), 
+                                                           ES = col_integer(), Initial_Stage = col_character(), 
+                                                           PA = col_factor(levels = c("P", "A")), 
+                                                           HW = col_factor(levels = c("BM", "BML", "BR", "CM", "LBL",
+                                                                                      "LC", "LL", "LML", "LR", "N", "R",
+                                                                                      "UL", "ULL", "UM", "UM + UL", "UML",
+                                                                                      "UR", "UR + UL")), BPA = col_integer(), 
+                                                           Yawns = col_integer(), Rushes = col_integer(), 
+                                                           Hits = col_integer(), TAB = col_integer(), 
+                                                           Angler = col_factor(levels = c("Justin", 
+                                                                                          "Dave", "Sam", "Kyle", "Liam", "Joel", 
+                                                                                          "Reace", "Sam")), 
+                                                        TL = col_integer(), TL_Inches = col_number(), 
+                                                           Rap_1 = col_integer(), Rap_2 = col_integer(), 
+                                                           Rap_3 = col_integer(), Rap_4 = col_integer(), 
+                                                           Rap_5 = col_integer(), Jig_1 = col_integer(), 
+                                                           Jig_2 = col_integer(), Jig_3 = col_integer(), 
+                                                           Jig_4 = col_integer(), Jig_5 = col_integer(), 
+                                                           Worm_1 = col_integer(), Worm_2 = col_integer(), 
+                                                           Worm_3 = col_integer(), Worm_4 = col_integer(), 
+                                                           Worm_5 = col_integer(), Bites = col_integer(), Casts = col_integer(), 
+                                                           Proportion = col_number(), 
+                                                           Hit = col_integer(), Catch = col_integer(), 
+                                                           Perfect = col_factor(levels = c("Y")), 
+                                                           Comments2 = col_character(), Aging_ID = col_integer()))
+
+
+Data_2023 <- read_csv("Data_2023(4).csv", col_types = cols(Totals = col_integer(), 
+                                                           Year = col_factor(levels = c("2023")), 
+                                                           Counted = col_factor(levels = c("Y")), 
+                                                           Date = col_date(format = "%m/%d/%Y"), 
+                                                           Lake = col_factor(levels = c("Opinicon", 
+                                                                                        "Charleston", "Millers", "Long")), 
+                                                           Site = col_factor(levels = c("Bridge End North", 
+                                                                                        "Bridge End South", "Deadlock Bay", 
+                                                                                        "Democrat", "Eight Acre", "Falls End North", 
+                                                                                        "Falls End South", "Goat Island", 
+                                                                                        "Hoffman Island", "Huckleberry Island", 
+                                                                                        "Hughson Island", "NE Fisher", "NW Fisher", 
+                                                                                        "SE Fisher", "SW Fisher", "Osprey Rocks", 
+                                                                                        "Pond", "Sheep Island", "Snake Island", 
+                                                                                        "To Boat", "To Dock: Far", "To Dock: Near")), 
+                                                           Species = col_factor(levels = c("LMB", 
+                                                                                           "SMB")), Sex = col_factor(levels = c("M")), 
+                                                           Nest_Tag = col_integer(), Depth = col_number(), 
+                                                           Visual_TL = col_integer(), Spawn = col_date(format = "%m/%d/%Y"), 
+                                                           ES = col_integer(), Initial_Stage = col_character(), 
+                                                           PA = col_factor(levels = c("P", "A")), 
+                                                           HW = col_factor(levels = c("N", "N (5/15)", 
+                                                                                      "Y", "Y L", "Y LL", "Y LL/UL", "Y LM", 
+                                                                                      "Y LR", "Y LR (5/15)", "Y R", "Y UL", 
+                                                                                      "Y UL/LL", "Y UR", "Y UR (5/15)", 
+                                                                                      "Y UR/UL")), BPA = col_integer(), 
+                                                           Yawns = col_integer(), Rushes = col_integer(), 
+                                                           Hits = col_integer(), TAB = col_integer(), 
+                                                           Angler = col_factor(levels = c("Justin", 
+                                                                                          "Dave", "Sam", "Aidan", "Jim", "Joel", 
+                                                                                          "Kevin", "Steve")), TL = col_integer(), TL_Inches = col_number(), 
+                                                           Rap_1 = col_integer(), Rap_2 = col_integer(), 
+                                                           Rap_3 = col_integer(), Rap_4 = col_integer(), 
+                                                           Rap_5 = col_integer(), Jig_1 = col_integer(), 
+                                                           Jig_2 = col_integer(), Jig_3 = col_integer(), 
+                                                           Jig_4 = col_integer(), Jig_5 = col_integer(), 
+                                                           Worm_1 = col_integer(), Worm_2 = col_integer(), 
+                                                           Worm_3 = col_integer(), Worm_4 = col_integer(), 
+                                                           Worm_5 = col_integer(), Bites = col_integer(), Casts = col_integer(), 
+                                                           Proportion = col_number(), 
+                                                           Hit = col_integer(), Catch = col_integer(), 
+                                                           Perfect = col_factor(levels = c("Y")), 
+                                                           Comments2 = col_character(), Aging_ID = col_integer()))
+
+
+Data_2000s <- read_csv("Data_2000s(5).csv", col_types = cols(Totals = col_integer(), 
+                                                             Year = col_factor(levels = c("1999")), 
+                                                             Counted = col_factor(levels = c("Y")), 
+                                                             Date = col_date(format = "%m/%d/%Y"), 
+                                                             Lake = col_factor(levels = c("Bob's", 
+                                                                                          "Buck", "Charleston", "Crotch", 
+                                                                                          "Devil", "Loughborough", "Opinicon", 
+                                                                                          "Sand", "Wolfe")), Site = col_factor(levels = c("Colonel Island", 
+                                                                                                                                          "Fisher Island", "Governor's Island", 
+                                                                                                                                          "Gull Creek Shore", "Inside", 
+                                                                                                                                          "Inside-Amy's Shore", "Inside-Bateman Is.", 
+                                                                                                                                          "Inside-Brant's Island", "Inside-Center Islands", 
+                                                                                                                                          "Inside-Island", "Inside-L.Porcupine Island", 
+                                                                                                                                          "Inside-L.Porcupine Point", "Inside-Lost Bay Mainland", 
+                                                                                                                                          "Inside-Long Island Bay", "Inside-Mainland", 
+                                                                                                                                          "Lee's Bay", "Narrows", "Outside", 
+                                                                                                                                          "Outside-Bay Island", "Outside-Birch Island", 
+                                                                                                                                          "Outside-Birch Mainland", "Outside-Island", 
+                                                                                                                                          "Outside-Mainland", "Outside-Mainland Bay", 
+                                                                                                                                          "Outside-Mainland SW", "Outside-Turnip Is.")), 
+                                                             Species = col_factor(levels = c("LMB", 
+                                                                                             "SMB")), Sex = col_factor(levels = c("M")), 
+                                                             Nest_Tag = col_character(), Depth = col_number(), 
+                                                             Visual_TL = col_integer(), Spawn = col_date(format = "%m/%d/%Y"), 
+                                                             ES = col_integer(), Initial_Stage = col_factor(levels = c("1DE", 
+                                                                                                                       "2DE", "3DE", "ESF", "BFAN", 
+                                                                                                                       "BFAS", "BFIN", "HATCH", "NEW")), 
+                                                             PA = col_character(), HW = col_factor(levels = c("Y L", 
+                                                                                                              "Y LL", "Y LM", "Y LR", "Y M", 
+                                                                                                              "Y UL", "Y UM", "Y UR")), BPA = col_integer(), 
+                                                             Yawns = col_integer(), Rushes = col_integer(), 
+                                                             Hits = col_integer(), TAB = col_integer(), 
+                                                             Angler = col_character(), TL = col_integer(), TL_Inches = col_number(), 
+                                                             Rap_1 = col_integer(), Rap_2 = col_integer(), 
+                                                             Rap_3 = col_integer(), Rap_4 = col_integer(), 
+                                                             Rap_5 = col_integer(), Jig_1 = col_integer(), 
+                                                             Jig_2 = col_integer(), Jig_3 = col_integer(), 
+                                                             Jig_4 = col_integer(), Jig_5 = col_integer(), 
+                                                             Worm_1 = col_integer(), Worm_2 = col_integer(), 
+                                                             Worm_3 = col_integer(), Worm_4 = col_integer(),
+                                                             Bites = col_integer(), Casts = col_integer(), Proportion = col_number(),
+                                                             Worm_5 = col_integer(), Hit = col_integer(), Catch = col_integer(), 
+                                                             Perfect = col_factor(levels = c("Y")), 
+                                                             Comments2 = col_character(), Aging_ID = col_integer()))
+
+
+Data_90s <- read_csv("Data_90s(14).csv", col_types = cols(Totals = col_integer(), 
+                                                          Year = col_factor(levels = c("1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998")), 
+                                                          Counted = col_character(), 
+                                                          Date = col_date(format = "%m/%d/%Y"), 
+                                                          Lake = col_factor(levels = c("Charleston", 
+                                                                                       "Long", "Millers", "Opinicon")), 
+                                                          Site = col_factor(levels = c("Austen Island", "Barrel Pt", 
+                                                                                       "Big Rocky Pt", "Birch/Stumpy", 
+                                                                                       "Birch Bay", "BNR Pt", "Boathouse", "Bridge End North", "Bridge End South", 
+                                                                                       "Brooks Channel", "BRP", "Cabin Bay", "Camelot", "Condo Lodge", "Cow Island", 
+                                                                                       "Crappie Rocks", "Crozier Island", "Deadlock Bay", "Democrat", "Earl Shore", "East Side",
+                                                                                       "Eight Acre", "Falls End North", "Falls End South", "Far End", "Fisher", "Goat Island", 
+                                                                                       "Hoffman Island", "Hornaday's", "Huckleberry Island", "Hughson Island", "Joe's Pt", "Little Rocky Point", 
+                                                                                       "Lundell's", "NE Hogback", "NW Hogback", "OPOC", "Osprey Rocks", "Pat's Bay", "Penn Bay", 
+                                                                                       "Piglet", "Public Beach", "Red Cloud", "Sandy Bay", "SE Hogback", "Shaker", "Sheep Island", 
+                                                                                       "Snake Island", "Spruce Pt", "Station Bay", "Stumpy Bar", "Stumpy Bay", "SW Hogback", "Telephone",
+                                                                                       "Turtle Hill", "West Side", "Whisp Pines")), 
+                                                          Species = col_factor(levels = c("LMB", 
+                                                                                          "SMB")), Sex = col_factor(levels = c("F", "F-IM", "IM", "M", 
+                                                                                                                               "M/F")), Nest_Tag = col_integer(), 
+                                                          Depth = col_number(), Visual_TL = col_integer(), 
+                                                          Spawn = col_date(format = "%m/%d/%Y"), ES = col_integer(), 
+                                                          Initial_Stage = col_factor(levels = c("1DE", "2DE", "3DE", "BEF", 
+                                                                                                "BFIN", "ESF", "GEF", "GFIN", "HATCH", "NEW")), 
+                                                          PA = col_factor(levels = c("P")), 
+                                                          HW = col_character(), BPA = col_integer(), 
+                                                          Comments = col_character(), Yawns = col_integer(), 
+                                                          Rushes = col_integer(), Hits = col_integer(), 
+                                                          TAB = col_integer(), Angler = col_character(), 
+                                                          TL = col_integer(), TL_Inches = col_number(), Rap_1 = col_integer(), 
+                                                          Rap_2 = col_integer(), Rap_3 = col_integer(), 
+                                                          Rap_4 = col_integer(), Rap_5 = col_integer(), 
+                                                          Jig_1 = col_integer(), Jig_2 = col_integer(), 
+                                                          Jig_3 = col_integer(), Jig_4 = col_integer(), 
+                                                          Jig_5 = col_integer(), Worm_1 = col_integer(), 
+                                                          Worm_2 = col_integer(), Worm_3 = col_integer(), 
+                                                          Worm_4 = col_integer(), Worm_5 = col_integer(),
+                                                          Bites = col_integer(), Casts = col_integer(), Proportion = col_number(),
+                                                          Hit = col_integer(), Catch = col_integer(), 
+                                                          Perfect = col_factor(levels = c("Y")), Comments2 = col_character(), 
+                                                          Aging_ID = col_integer()))
+
+
+Nest_All <- read_csv("Nest_All.csv", col_types = cols(Year = col_factor(levels = c("2023", 
+                                                                                   "2022", "1993", "1992", "1991")), Date = col_date(format = "%m/%d/%Y"), 
+                                                      Lake = col_factor(levels = c("Opinicon", 
+                                                                                   "Charleston")), Site = col_factor(levels = c("Barrel Pt", 
+                                                                                                                                "Big Rocky", "Birch Bay", "Brown Island", 
+                                                                                                                                "Buck", "Hogback Island", "Hoffman Island", 
+                                                                                                                                "Island", "Deadlock Bay", "Leeders Creek", 
+                                                                                                                                "Loon Island", "LT RK AR", "QUBS Shore", 
+                                                                                                                                "Rocky Pt", "Sand Bay", "Sheep Island", 
+                                                                                                                                "Skycroft", "Slim Bay")), Species = col_factor(levels = c("LMB", 
+                                                                                                                                                                                          "SMB")), Nest_Tag = col_integer(), 
+                                                      Vis_TL = col_integer(), ES = col_integer(), 
+                                                      Initial_Stage = col_factor(levels = c("1DE", 
+                                                                                            "2DE", "3DE", "4DE", "BEF", "BFAN", 
+                                                                                            "BFAS", "BFIN", "BRWNFAS", "ESF", 
+                                                                                            "FNS", "FSF1M", "FSFAN", "GEFIN", 
+                                                                                            "GFIN", "HATCH", "NEW", "SPAWNING")), 
+                                                      ...10 = col_skip(), ...11 = col_skip(), 
+                                                      ...12 = col_skip()))
+
+
+## Altering ----
+
+
+Combined_All <- rbind(Data_90s, Data_2000s, Data_2023, Data_2024)
+
+Combined_All_Mutated <- Combined_All %>%
+  mutate(Years = case_when(Year == "1991" ~ "90s",
+                           Year == "1992" ~ "90s",
+                           Year == "1993" ~ "90s",
+                           Year == "1994" ~ "90s",
+                           Year == "1995" ~ "90s",
+                           Year == "1996" ~ "90s",
+                           Year == "1997" ~ "90s",
+                           Year == "1998" ~ "90s",
+                           Year == "1999" ~ "90s",
+                           Year == "2023" ~ "2020s",
+                           Year == "2024" ~ "2020s")) %>%
+  mutate(Response = case_when(TAB > 0 ~ 1,
+                              TAB == 0 ~ 0)) %>%
+  mutate(Years = fct_relevel(Years, c("90s", "2020s")))
+
+
+Adjusted_TAB <- Combined_All_Mutated %>%
+  mutate(TABs = case_when(Years == "90s" & Lake == "Opinicon" ~ TAB * 1,
+                          Years == "2020s" & Lake == "Opinicon" ~ TAB * 1,
+                          Years == "90s" & Lake == "Charleston" & Species == "SMB" ~ TAB * 1,
+                          Years == "2020s" & Lake == "Charleston" & Species == "SMB" ~ TAB * 2))
+
+X_Text_Labels <- c("1990s", "2020s")
+
+
+# EGG SCORE ----
+
+All_ES <- Combined_All_Mutated %>%
+  filter(ES >= 0) %>%
+  filter(Sex == "M") %>%
+  filter(Species %in% c("SMB", "LMB")) %>%
+  filter(Lake %in% c("Charleston", "Opinicon", "Long", "Millers")) %>%
+  filter(Nest_Tag != "928") %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers")))
+
+
+ES_Breakdown <- All_ES %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("ES")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "median" = ~ median(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.)))))
+
+ES_Breakdown_2 <- All_ES %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("ES")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "median" = ~ median(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.)))))
+
+## ES - 90s/2023 ----
+
+### Overview ----
+
+ggplot(All_ES, mapping = aes(x = Lake, y = ES, fill = Years, color = Years)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.5), alpha = 0.5) +
+  ylab("Egg Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="black",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Comparing Egg Scores Across Lakes/Species") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  facet_wrap( ~ Species)
+
+#### Stats ----
+
+LMB_ES <- All_ES %>%
+  filter(Species == "LMB")
+
+LMB_ES_GLM <- glm(ES ~ Years * Lake, family = poisson, data = LMB_ES)
+summary(LMB_ES_GLM)
+anova(LMB_ES_GLM)
+Anova(LMB_ES_GLM) ## No Significance P = 0.5694 ##
+emmeans(LMB_ES_GLM, list(pairwise ~ Years * Lake), adjust = "tukey")
+
+
+SMB_ES <- All_ES %>%
+  filter(Species == "SMB")
+
+SMB_ES_GLM <- glm(ES ~ Years * Lake, family = poisson, data = SMB_ES)
+summary(SMB_ES_GLM)
+anova(SMB_ES_GLM)
+Anova(SMB_ES_GLM)
+emmeans(SMB_ES_GLM, list(pairwise ~ Years * Lake), adjust = "tukey")
+
+
+### By Lake ----
+
+#### Charleston ----
+
+Charles_ES <- All_ES %>%
+  filter(Lake == "Charleston") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+ES_Charles_Plot <- ggplot(Charles_ES, mapping = aes(x = Years, y = ES, color = Years)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0), alpha = 1) +
+  scale_size(range = c(2, 12)) +
+  ylab("Egg Scores") +
+  theme_light() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color="#D3AF37", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "A") +
+  scale_color_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        legend.position = "none",
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+##### Stats ----
+
+###### LMB ----
+
+LMB_Charles_ES <- Charles_ES %>%
+  filter(Species == "LMB")
+
+LMB_Charles_ES_GLM <- glmer(ES ~ Years + (1|Visual_TL), family = poisson, data = LMB_Charles_ES)
+summary(LMB_Charles_ES_GLM) # No Significance P = 0.778
+anova(LMB_Charles_ES_GLM)
+Anova(LMB_Charles_ES_GLM)
+emmeans(LMB_Charles_ES_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+LMB_Charles_ES_CLM <- clmm(as.factor(ES) ~ Years + (1|Visual_TL), data = LMB_Charles_ES)
+summary(LMB_Charles_ES_CLM)
+Anova(LMB_Charles_ES_CLM)
+
+###### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(LMB_Charles_ES_CLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(LMB_Charles_ES_CLM, add.smooth = FALSE, which = 1)
+E <- resid(LMB_Charles_ES_CLM)
+hist(E, xlab = "Residuals", main = "")
+plot(LMB_Charles_ES$ES, E, xlab = "Egg Score",
+     ylab = "Residuals")
+plot(LMB_Charles_ES$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+###### SMB ----
+
+SMB_Charles_ES <- Charles_ES %>%
+  filter(Species == "SMB")
+
+SMB_Charles_ES_GLM <- glmer(ES ~ Years + (1|Visual_TL), family = poisson, data = SMB_Charles_ES)
+summary(SMB_Charles_ES_GLM) # No Significance P = 0.086
+anova(SMB_Charles_ES_GLM)
+Anova(SMB_Charles_ES_GLM)
+emmeans(SMB_Charles_ES_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+SMB_Charles_ES_CLM <- clmm(as.factor(ES) ~ Years + (1|Visual_TL), data = SMB_Charles_ES)
+summary(SMB_Charles_ES_CLM)
+Anova(SMB_Charles_ES_CLM) # No Significance P = 0.011 #
+
+###### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(SMB_Charles_ES_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(SMB_Charles_ES_GLM, add.smooth = FALSE, which = 1)
+E <- resid(SMB_Charles_ES_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Charles_ES$ES, E, xlab = "Egg Score",
+     ylab = "Residuals")
+plot(SMB_Charles_ES$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Opinicon ----
+
+Opin_ES <- All_ES %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+ES_Opin_Plot <- ggplot(Opin_ES, mapping = aes(x = Years, y = ES, color = Years)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0), alpha = 1) +
+  scale_size(range = c(2, 12)) +
+  ylab("Egg Scores") +
+  theme_light() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "#D3AF37", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "B") +
+  scale_color_manual(values = c("#000000", "#bfbfbf"), label = NULL, name = NULL,
+                     guide = guide_legend(override.aes = list(shape = NA))) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.text.x = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+##### Stats ----
+
+###### LMB ----
+
+LMB_Opin_ES <- Opin_ES %>%
+  filter(Species == "LMB")
+
+LMB_Opin_ES_GLM <- glmer(ES ~ Years + (1|Visual_TL), family = poisson, data = LMB_Opin_ES)
+summary(LMB_Opin_ES_GLM) # No Significance P = 0.519
+anova(LMB_Opin_ES_GLM)
+Anova(LMB_Opin_ES_GLM)
+emmeans(LMB_Opin_ES_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+LMB_Opin_ES_CLM <- clmm(as.factor(ES) ~ Years + (1|Visual_TL), data = LMB_Opin_ES)
+summary(LMB_Opin_ES_CLM)
+Anova(LMB_Opin_ES_CLM)
+
+###### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(LMB_Opin_ES_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(LMB_Opin_ES_GLM, add.smooth = FALSE, which = 1)
+E <- resid(LMB_Opin_ES_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(LMB_Opin_ES$ES, E, xlab = "Egg Score",
+     ylab = "Residuals")
+plot(LMB_Opin_ES$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+###### SMB ----
+
+SMB_Opin_ES <- Opin_ES %>%
+  filter(Species == "SMB")
+
+SMB_Opin_ES_GLM <- glmer(ES ~ Years + (1|Visual_TL), family = poisson, data = SMB_Opin_ES)
+summary(SMB_Opin_ES_GLM) # No Significance P = 0.598
+anova(SMB_Opin_ES_GLM)
+Anova(SMB_Opin_ES_GLM)
+emmeans(SMB_Opin_ES_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+SMB_Opin_ES_CLM <- clmm(as.factor(ES) ~ Years + (1|Visual_TL), data = SMB_Opin_ES)
+summary(SMB_Opin_ES_CLM)
+Anova(SMB_Opin_ES_CLM)
+
+###### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(SMB_Opin_ES_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(SMB_Opin_ES_GLM, add.smooth = FALSE, which = 1)
+E <- resid(SMB_Opin_ES_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Opin_ES$ES, E, xlab = "Egg Score",
+     ylab = "Residuals")
+plot(SMB_Opin_ES$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Long ----
+
+Long_ES <- All_ES %>%
+  filter(Lake == "Long") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+ES_Long_Plot <- ggplot(Long_ES, mapping = aes(x = Years, y = ES, color = Years)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0), alpha = 1, show.legend = TRUE) +
+  scale_size(range = c(2, 12)) +
+  ylab("Egg Scores") +
+  theme_light() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "#D3AF37", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "C") +
+  scale_color_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        legend.position = "none",
+        axis.text.x = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16)) +
+  scale_x_discrete(labels = X_Text_Labels)
+
+
+##### Stats ----
+
+Long_ES_GLM <- glmer(ES ~ Years + (1|Visual_TL), family = poisson, data = Long_ES)
+summary(Long_ES_GLM) # No Significance P = 0.968
+anova(Long_ES_GLM)
+Anova(Long_ES_GLM)
+emmeans(Long_ES_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+Long_ES_CLM <- clmm(as.factor(ES) ~ Years + (1|Visual_TL), data = Long_ES)
+summary(Long_ES_CLM)
+Anova(Long_ES_CLM)
+
+###### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Long_ES_CLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Long_ES_CLM, add.smooth = FALSE, which = 1)
+E <- resid(Long_ES_CLM)
+hist(E, xlab = "Residuals", main = "")
+plot(Long_ES$ES, E, xlab = "Egg Score",
+     ylab = "Residuals")
+plot(Long_ES$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Millers ----
+
+Millers_ES <- All_ES %>%
+  filter(Lake == "Millers") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+Millers_ES_Sig <- data.frame(Lake = "Millers", ES = 4.5, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+ES_Millers_Plot <- ggplot(Millers_ES, mapping = aes(x = Years, y = ES, color = Years)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0), alpha = 1) +
+  scale_size(range = c(2, 12)) +
+  ylab("Egg Scores") +
+  theme_light() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "#D3AF37", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "D") +
+  scale_color_manual(values = c("#000000", "#bfbfbf"), label = NULL, name = NULL,
+                     guide = guide_legend(override.aes = list(shape = NA))) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  theme(strip.text.x = element_text(size = 16)) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  geom_text(data = Millers_ES_Sig[1, ], label = "*", size = 22, color = "black", aes(x = "2020s", y = 4.25)) +
+  facet_wrap(~ Species_2)
+
+
+##### Stats ----
+
+Millers_ES_CLM <- clmm(as.factor(ES) ~ Years + (1|Visual_TL), data = Millers_ES)
+summary(Millers_ES_CLM) # P = 0.002 ***
+Anova(Millers_ES_CLM)
+
+
+###### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Millers_ES_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Millers_ES_GLM, add.smooth = FALSE, which = 1)
+E <- resid(Millers_ES_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(Millers_ES$ES, E, xlab = "Egg Score",
+     ylab = "Residuals")
+plot(Millers_ES$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Cowplot ----
+
+plot_grid(ES_Charles_Plot, ES_Opin_Plot, ES_Long_Plot, ES_Millers_Plot) 
+
+
+## ES - By Each Year ----
+
+### Overview ----
+
+ggplot(All_ES, mapping = aes(x = Lake, y = ES, fill = Year, color = Year)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.5), alpha = 0.5) +
+  ylab("Egg Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="black",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Comparing Egg Scores Across Lakes/Species") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  facet_wrap( ~ Species)
+
+#### Stats ----
+
+LMB_ES_GLMER_2 <- glmer(ES ~ Year * Lake + (1|Lake), family = poisson, data = LMB_ES)
+summary(LMB_ES_GLMER_2)
+anova(LMB_ES_GLMER_2)
+Anova(LMB_ES_GLMER_2) ## No Significance P = 0.5495 ##
+emmeans(LMB_ES_GLMER_2, list(pairwise ~ Year * Lake), adjust = "tukey")
+
+SMB_ES_GLMER_2 <- glmer(ES ~ Year * Lake + (1|Lake), family = poisson, data = SMB_ES)
+summary(SMB_ES_GLMER_2)
+anova(SMB_ES_GLMER_2)
+Anova(SMB_ES_GLMER_2) ## No Significance P = 0.9589 ##
+emmeans(SMB_ES_GLMER_2, list(pairwise ~ Year * Lake), adjust = "tukey")
+
+
+### By Lake ----
+
+#### Charleston ----
+
+ES_Charles_Plot_2 <- ggplot(Charles_ES, mapping = aes(x = Year, y = ES, fill = Lake, color = Lake)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.5), alpha = 0.5) +
+  ylab("Egg Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="black",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Charleston") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(axis.title.x = element_blank()) +
+  theme(legend.position = "none") +
+  facet_wrap( ~ Species)
+
+##### Stats ----
+
+LMB_Charles_ES_GLMER_2 <- glmer(ES ~ Year + (1|Year), family = poisson, data = LMB_Charles_ES)
+summary(LMB_Charles_ES_GLMER_2)
+anova(LMB_Charles_ES_GLMER_2)
+Anova(LMB_Charles_ES_GLMER_2) ## No Significance P = 0.5938 ##
+emmeans(LMB_Charles_ES_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+SMB_Charles_ES_GLMER_2 <- glmer(ES ~ Year + (1|Year), family = poisson, data = SMB_Charles_ES)
+summary(SMB_Charles_ES_GLMER_2)
+anova(SMB_Charles_ES_GLMER_2)
+Anova(SMB_Charles_ES_GLMER_2) ## No Significance P = 0.5927 ##
+emmeans(SMB_Charles_ES_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Opinicon ----
+
+ES_Opin_Plot_2 <- ggplot(Opin_ES, mapping = aes(x = Year, y = ES, fill = Lake, color = Lake)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.5), alpha = 0.5) +
+  ylab("Egg Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="black",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Opinicon") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(axis.title.x = element_blank()) +
+  theme(axis.title.y = element_blank()) +
+  theme(legend.position = "none") +
+  facet_wrap( ~ Species)
+
+##### Stats ----
+
+LMB_Opin_ES_GLMER_2 <- glmer(ES ~ Year + (1|Year), family = poisson, data = LMB_Opin_ES)
+summary(LMB_Opin_ES_GLMER_2)
+anova(LMB_Opin_ES_GLMER_2)
+Anova(LMB_Opin_ES_GLMER_2) ## No Significance P = 0.8657 ##
+emmeans(LMB_Opin_ES_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+SMB_Opin_ES_GLMER_2 <- glmer(ES ~ Year + (1|Year), family = poisson, data = SMB_Opin_ES)
+summary(SMB_Opin_ES_GLMER_2)
+anova(SMB_Opin_ES_GLMER_2)
+Anova(SMB_Opin_ES_GLMER_2) ## No Significance P = 0.9596 ##
+emmeans(SMB_Opin_ES_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Long ----
+
+ES_Long_Plot_2 <- ggplot(Long_ES, mapping = aes(x = Year, y = ES, fill = Lake, color = Lake)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.5), alpha = 0.5) +
+  ylab("Egg Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="black",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Long (LMB)") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none")
+
+##### Stats ----
+
+Long_ES_GLMER_2 <- glmer(ES ~ Year + (1|Year), family = poisson, data = Long_ES)
+summary(Long_ES_GLMER_2)
+anova(Long_ES_GLMER_2)
+Anova(Long_ES_GLMER_2) ## No Significance P = 0.9624 ##
+emmeans(Long_ES_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Millers ----
+
+ES_Millers_Plot_2 <- ggplot(Millers_ES, mapping = aes(x = Year, y = ES, fill = Lake, color = Lake)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.5), alpha = 0.5) +
+  ylab("Egg Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="black",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Millers (SMB)") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(axis.title.y = element_blank()) +
+  theme(legend.position = "none")
+
+##### Stats ----
+
+Millers_ES_GLMER_2 <- glmer(ES ~ Year + (1|Year), family = poisson, data = Millers_ES)
+summary(Millers_ES_GLMER_2)
+anova(Millers_ES_GLMER_2)
+Anova(Millers_ES_GLMER_2) ## No Significance P = 0.3851 ##
+emmeans(Millers_ES_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Cowplot ----
+
+plot_grid(ES_Charles_Plot_2, ES_Opin_Plot_2, ES_Long_Plot_2, ES_Millers_Plot_2)
+
+
+# TAB ----
+
+All_TAB <- Combined_All_Mutated %>%
+  filter(Lake %in% c("Charleston", "Opinicon")) %>%
+  filter(Response %in% c(0, 1))
+
+All_TAB_2 <- Adjusted_TAB %>%
+  filter(Lake %in% c("Charleston", "Opinicon")) %>%
+  filter(TABs >= 0)
+
+## By Lake (%) ----
+
+### Charleston ----
+
+Charles_TAB <- All_TAB %>%
+  filter(Lake == "Charleston") %>%
+  filter(Species == "SMB") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+Charles_TAB_Grouped <- Charles_TAB %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Response")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Responded" = ~ sum(Response == 1),
+    "Percent_Responded" = ~ sum(Response == 1) / sum(!is.na(.)) * 100))
+
+Charles_TAB_Sig <- data.frame(Lake = "Charleston", Percent_Responded = 50, Years = c("90s", "2020s"), lab = "*")
+
+Charles_TAB_Plot <- ggplot(Charles_TAB_Grouped, mapping = aes(x = Years, y = Percent_Responded, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  ylab("% Responded to Bluegill Model") +
+  labs(title = "A") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 18),
+        legend.position = "none",
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        axis.text.x = element_text(size = 15),
+        axis.title.x = element_text(size = 15),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 15)) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  ylim(0, 100) +
+  geom_text(data = Charles_TAB_Sig, label = "*", size = 17, aes(x = "2020s", y = 50)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 12))
+
+#### Stats ----
+
+Charles_TAB_GLM <- glm(Response ~ Years, family = quasibinomial, data = Charles_TAB)
+summary(Charles_TAB_GLM)
+Anova(Charles_TAB_GLM) ## P-Value: < 0.0001 ***
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Charles_TAB_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Charles_TAB_GLM, add.smooth = FALSE, which = 1)
+E <- resid(Charles_TAB_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(Charles_TAB$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(Charles_TAB_Plot$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+### Opinicon ----
+
+Opin_TAB <- All_TAB %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+Opin_TAB_Grouped <- Opin_TAB %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Response")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Responded" = ~ sum(Response == 1),
+    "Percent_Responded" = ~ sum(Response == 1) / sum(!is.na(.)) * 100))
+
+Opin_TAB_Sig <- data.frame(Lake = "Opinicon", Percent_Responded = 37.5, Years = c("90s", "2020s"), lab = "*",
+                                Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_TAB_Plot <- ggplot(Opin_TAB_Grouped, mapping = aes(x = Years, y = Percent_Responded, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  ylab("% Responded to Bluegill Model") +
+  labs(title = "B") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 18),
+        legend.position = "none",
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.x = element_text(size = 15),
+        axis.ticks.x = element_blank(),
+        axis.title.x = element_text(size = 15)) +
+  ylim(0, 100) +
+  geom_text(data = Opin_TAB_Sig, label = "*", size = 17, aes(x = "2020s", y = 37.5)) +
+  facet_wrap(~ Species_2) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  theme(strip.text.x = element_text(size = 12))
+
+
+#### Stats ----
+
+##### LMB ----
+
+LMB_Opin_TAB <- Opin_TAB %>%
+  filter(Species == "LMB")
+
+LMB_Opin_TAB_GLM <- glm(Response ~ Years, family = quasibinomial, data = LMB_Opin_TAB)
+summary(LMB_Opin_TAB_GLM) # Z-Value: -3.533 P-Value: 0.0004 ***
+Anova(LMB_Opin_TAB_GLM)
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(LMB_Opin_TAB_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(LMB_Opin_TAB_GLM, add.smooth = FALSE, which = 1)
+E <- resid(LMB_Opin_TAB_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(LMB_Opin_TAB$TABs, E, xlab = "TAB",
+     ylab = "Residuals")
+plot(LMB_Opin_TAB$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+##### SMB ----
+
+SMB_Opin_TAB <- Opin_TAB %>%
+  filter(Species == "SMB")
+
+SMB_Opin_TAB_GLM <- glm(Response ~ Years, family = quasibinomial, data = SMB_Opin_TAB)
+summary(SMB_Opin_TAB_GLM) # No Significance P = 0.0982
+Anova(SMB_Opin_TAB_GLM)
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Anova_SMB_Opin_TAB)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Anova_SMB_Opin_TAB, add.smooth = FALSE, which = 1)
+E <- resid(Anova_SMB_Opin_TAB)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Opin_TAB$TABs, E, xlab = "TAB",
+     ylab = "Residuals")
+plot(SMB_Opin_TAB$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+### Cowplot ----
+
+plot_grid(Charles_TAB_Plot, Opin_TAB_Plot)
+
+## By Lake ----
+
+TABs_Breakdown <- All_TAB_2 %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("TABs")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "median" = ~ median(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.)))))
+
+TABs_Breakdown_2 <- All_TAB_2 %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("TABs")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "median" = ~ median(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.)))))
+
+### Charleston ----
+
+Charles_TAB_2 <- All_TAB_2 %>%
+  filter(Lake == "Charleston") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass")) %>%
+  filter(Species == "SMB")
+
+Charles_TAB_Sig_2 <- data.frame(Lake = "Charleston", TABs = 22, Years = c("90s", "2020s"), lab = "*")
+
+
+Charles_TAB_Plot_2 <- ggplot(Charles_TAB_2, mapping = aes(x = Years, y = TABs, fill = Years)) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.5) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7), alpha = 0.3, size = 3) +
+  ylab("TAB Scores") +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color="#D3AF37", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "A") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(legend.position = "none",
+        plot.title = element_text(hjust = 0, size = 18),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        axis.text.x = element_text(size = 15),
+        axis.title.x = element_text(size = 15),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 15),
+        axis.title.y = element_text(size = 15)) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  geom_text(data = Charles_TAB_Sig_2, label = "*", size = 17, aes(x = "2020s", y = 22)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 12)) +
+  coord_cartesian(ylim = c(0, 40))
+
+
+#### Stats ----
+
+Anova_Charles_TAB <- aov(rank(TABs) ~ Years, data = Charles_TAB_2)
+summary(Anova_Charles_TAB)
+anova(Anova_Charles_TAB)
+Anova(Anova_Charles_TAB) ## P < 0.001 ***
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Anova_Charles_TAB)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Anova_Charles_TAB, add.smooth = FALSE, which = 1)
+E <- resid(Anova_Charles_TAB)
+hist(E, xlab = "Residuals", main = "")
+plot(Charles_TAB_2$TABs, E, xlab = "TAB",
+     ylab = "Residuals")
+plot(Charles_TAB_2$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+### Opinicon ----
+
+Opin_TAB_2 <- All_TAB_2 %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass")) %>%
+  filter(Species %in% c("SMB", "LMB")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_TAB_Sig_2 <- data.frame(Lake = "Opinicon", TABs = 17.5, Years = c("90s", "2020s"), lab = "*")
+
+Opin_TAB_Plot_2 <- ggplot(Opin_TAB_2, mapping = aes(x = Years, y = TABs, fill = Years)) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.5) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7), alpha = 0.3, size = 3) +
+  ylab("TAB Scores") +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "#D3AF37", stroke = 2.5,
+               show.legend = FALSE,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "B") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(legend.position = "none",
+        plot.title = element_text(hjust = 0, size = 18),
+        axis.title.y = element_blank(),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        axis.text.x = element_text(size = 15),
+        axis.title.x = element_text(size = 15),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank()) +
+  geom_text(data = Opin_TAB_Sig_2, label = "*", size = 17, aes(x = "2020s", y = 17.5)) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 12)) +
+  coord_cartesian(ylim = c(0, 40))
+
+plot_grid(Charles_TAB_Plot_2, Opin_TAB_Plot_2)
+
+
+#### Stats ----
+
+##### LMB ----
+
+LMB_Opin_TAB_2 <- Opin_TAB_2 %>%
+  filter(Species == "LMB")
+
+Anova_LMB_TAB <- aov(rank(TABs) ~ Years, data = LMB_Opin_TAB_2)
+summary(Anova_LMB_TAB)
+anova(Anova_LMB_TAB)
+Anova(Anova_LMB_TAB) ## P = < 0.001 ***
+TukeyHSD(Anova_LMB_TAB)
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Anova_LMB_TAB)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Anova_LMB_TAB, add.smooth = FALSE, which = 1)
+E <- resid(Anova_LMB_TAB)
+hist(E, xlab = "Residuals", main = "")
+plot(Opin_TAB_2$TABs, E, xlab = "TAB",
+     ylab = "Residuals")
+plot(Opin_TAB_2$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+##### SMB ----
+
+SMB_Opin_TAB_2 <- Opin_TAB_2 %>%
+  filter(Species == "SMB")
+
+Anova_SMB_TAB <- aov(TABs ~ Years, data = SMB_Opin_TAB_2)
+summary(Anova_SMB_TAB)
+anova(Anova_SMB_TAB)
+Anova(Anova_SMB_TAB) ## P = < 0.001 ***
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Anova_SMB_TAB)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Anova_SMB_TAB, add.smooth = FALSE, which = 1)
+E <- resid(Anova_SMB_TAB)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Opin_TAB_2$TABs, E, xlab = "TAB",
+     ylab = "Residuals")
+plot(SMB_Opin_TAB_2$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+### Cowplot ----
+
+plot_grid(Charles_TAB_Plot_2, Opin_TAB_Plot_2)
+
+
+# FIRST CAST ----
+
+Combined_First_Cast <- Combined_All_Mutated %>%
+  filter(Lake %in% c("Charleston", "Opinicon", "Long", "Millers")) %>%
+  filter(Rap_1 %in% c(0, 1)) %>%
+  filter(Year %in% c("1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "2023", "2024")) %>%
+  filter(Nest_Tag != "928") %>%
+  filter(Initial_Stage %in% c("NEW", "1DE", "2DE", "3DE", "4DE","HATCH", "ESF", "BEF", "GEF", "GFIN", "BFIN")) %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers")))
+
+
+## First - 90s/2020s ----
+
+### Overview ----
+
+First_Cast_Grouped <- Combined_First_Cast %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+ggplot(First_Cast_Grouped, mapping = aes(x = Lake, y = Percent_First_Cast, fill = Years, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = -0.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Lake") +
+  ylab("% Hit on the First Cast") +
+  labs(title = "% Hit the First Cast across Years/Species") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+LMB_First_Cast <- Combined_First_Cast %>%
+  filter(Species == "LMB")
+
+LMB_First_GLMER <- glmer(Rap_1 ~ Years * Lake + (1|Lake), family = binomial, data = LMB_First_Cast)
+summary(LMB_First_GLMER)
+anova(LMB_First_GLMER)
+Anova(LMB_First_GLMER)
+emmeans(LMB_First_GLMER, list(pairwise ~ Years * Lake), adjust = "tukey")
+pwpp(LMB_First_GLMER)                                                     
+
+SMB_First_Cast <- Combined_First_Cast %>%
+  filter(Species == "SMB")
+
+SMB_First_GLMER <- glmer(Rap_1 ~ Years * Lake + (1|Lake), family = binomial, data = SMB_First_Cast)
+summary(SMB_First_GLMER)
+anova(SMB_First_GLMER)
+Anova(SMB_First_GLMER) ## P = 0.02257 ##
+emmeans(SMB_First_GLMER, list(pairwise ~ Years * Lake), adjust = "tukey")
+pwpp(SMB_First_GLMER)
+
+
+### By Lake ----
+
+First_Breakdown <- Combined_First_Cast %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 == 1) / sum(!is.na(.)) * 100))
+
+First_Breakdown_2 <- Combined_First_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 == 1) / sum(!is.na(.)) * 100))
+
+#### Charleston ----
+
+Charles_First_Cast <- Combined_First_Cast %>%
+  filter(Lake == "Charleston") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_First_Grouped <- Charles_First_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 == 1) / sum(!is.na(.)) * 100))
+
+Charles_First_Sig <- data.frame(Lake = "Charleston", Percent_First_Cast = 50, Years = c("90s", "2020s"), lab = "*",
+                       Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass", "Largemouth Bass")))
+
+First_Charles_Plot <- ggplot(Charles_First_Grouped, mapping = aes(x = Years, y = Percent_First_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  ylab("% Hit the First Cast") +
+  ylim(0, 75) +
+  labs(title = "A") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.title.y = element_text(size = 22),
+        axis.text.y = element_text(size = 22),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1)) +
+  geom_text(data = Charles_First_Sig, label = "*", size = 22, aes(x = "2020s", y = 40)) +
+  theme(legend.position = "none") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+##### LMB ----
+
+LMB_Charles_First <- Charles_First_Cast %>%
+  filter(Species == "LMB")
+
+LMB_Charles_First_GLM <- glm(Rap_1 ~ Years, family = binomial, data = LMB_Charles_First)
+summary(LMB_Charles_First_GLM) # No significance P-Value: 0.193
+anova(LMB_Charles_First_GLM)
+Anova(LMB_Charles_First_GLM)
+emmeans(LMB_Charles_First_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+write.csv(LMB_Charles_First_GLM)
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(LMB_Charles_First_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(LMB_Charles_First_GLM, add.smooth = FALSE, which = 1)
+E <- resid(LMB_Charles_First_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(LMB_Charles_First$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(LMB_Charles_First$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+##### SMB ----
+
+SMB_Charles_First <- Charles_First_Cast %>%
+  filter(Species == "SMB")
+
+SMB_Charles_First_GLM <- glm(Rap_1 ~ Years, family = quasibinomial, data = SMB_Charles_First)
+summary(SMB_Charles_First_GLM) # Z-Value: -3.467 P-Value: 0.000525 ***
+anova(SMB_Charles_First_GLM)
+Anova(SMB_Charles_First_GLM)
+emmeans(SMB_Charles_First_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(SMB_Charles_First_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(SMB_Charles_First_GLM, add.smooth = FALSE, which = 1)
+E <- resid(SMB_Charles_First_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Charles_First$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(SMB_Charles_First$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Opinicon ----
+
+Opin_First_Cast <- Combined_First_Cast %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_First_Grouped <- Opin_First_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 == 1) / sum(!is.na(.)) * 100))
+
+Opin_First_Sig <- data.frame(Lake = "Opinicon", Percent_First_Cast = 50, Years = c("90s", "2020s"), lab = "*",
+                                Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass", "Largemouth Bass")))
+
+First_Opin_Plot <- ggplot(Opin_First_Grouped, mapping = aes(x = Years, y = Percent_First_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  labs(title = "B") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.title = element_text(size = 24),
+        legend.text = element_text(size = 22))+
+  ylab("% Hit the First Cast") +
+  geom_text(data = Opin_First_Sig, label = "*", size = 22, aes(x = "2020s", y = 40)) +
+  ylim(0, 75) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+##### LMB ----
+
+LMB_Opin_First <- Opin_First_Cast %>%
+  filter(Species == "LMB")
+
+LMB_Opin_First_GLM <- glm(Rap_1 ~ Years, family = quasibinomial, data = LMB_Opin_First)
+summary(LMB_Opin_First_GLM) # No Significance P = 0.311
+anova(LMB_Opin_First_GLM)
+Anova(LMB_Opin_First_GLM)
+emmeans(LMB_Opin_First_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(LMB_Opin_First_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(LMB_Opin_First_GLM, add.smooth = FALSE, which = 1)
+E <- resid(LMB_Opin_First_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(LMB_Opin_First$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(LMB_Opin_First$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+##### SMB ----
+
+SMB_Opin_First <- Opin_First_Cast %>%
+  filter(Species == "SMB")
+
+SMB_Opin_First_GLM <- glm(Rap_1 ~ Years, family = quasibinomial, data = SMB_Opin_First)
+summary(SMB_Opin_First_GLM)
+anova(SMB_Opin_First_GLM)
+Anova(SMB_Opin_First_GLM)
+emmeans(SMB_Opin_First_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(SMB_Opin_First_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(SMB_Opin_First_GLM, add.smooth = FALSE, which = 1)
+E <- resid(SMB_Opin_First_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Opin_First$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(SMB_Opin_First$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Long ----
+
+Long_First_Cast <- Combined_First_Cast %>%
+  filter(Lake == "Long") %>%
+  mutate(Species_2 = case_when(Species == "LMB" ~ "Largemouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Largemouth Bass")))
+
+Long_First_Grouped <- Long_First_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+Long_First_Sig <- data.frame(Lake = "Long", Percent_First_Cast = 62.5, Years = c("90s", "2020s"), lab = "*")
+
+First_Long_Plot <- ggplot(Long_First_Grouped, mapping = aes(x = Years, y = Percent_First_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  xlab("Years") +
+  ylab("% Hit the First Cast") +
+  ylim(0, 75) +
+  labs(title = "C") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        legend.position = "none",
+        axis.text.x = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1)) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  geom_text(data = Long_First_Sig, label = "*", size = 22, aes(x = "90s", y = 50)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+Long_First_GLM <- glm(Rap_1 ~ Years, family = quasibinomial, data = Long_First_Cast)
+summary(Long_First_GLM)
+anova(Long_First_GLM)
+Anova(Long_First_GLM)
+emmeans(Long_First_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Long_First_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Long_First_GLM, add.smooth = FALSE, which = 1)
+E <- resid(Long_First_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(Long_First_Cast$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(Long_First_Cast$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Millers ----
+
+Millers_First_Cast <- Combined_First_Cast %>%
+  filter(Lake == "Millers") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Smallmouth Bass")))
+
+Millers_First_Grouped <- Millers_First_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+First_Millers_Plot <- ggplot(Millers_First_Grouped, mapping = aes(x = Years, y = Percent_First_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  xlab("Years") +
+  labs(title = "D") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.text.x = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        legend.title = element_text(size = 24),
+        legend.text = element_text(size = 22),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        plot.title = element_text(hjust = 0, size = 24)) +
+  ylim(0, 75) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+Millers_First_GLM <- glm(Rap_1 ~ Years, family = quasibinomial, data = Millers_First_Cast)
+summary(Millers_First_GLM)
+anova(Millers_First_GLM)
+Anova(Millers_First_GLM)
+emmeans(Millers_First_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Millers_First_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Millers_First_GLM, add.smooth = FALSE, which = 1)
+E <- resid(Millers_First_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(Millers_First_Cast$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(Millers_First_Cast$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Cowplot ----
+
+plot_grid(First_Charles_Plot, First_Opin_Plot, First_Long_Plot, First_Millers_Plot)
+
+## First - By Each Year ----
+
+### Overview ----
+
+First_Cast_Grouped_2 <- Combined_First_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+ggplot(First_Cast_Grouped_2, mapping = aes(x = Lake, y = Percent_First_Cast, fill = Year, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = -0.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Lake") +
+  ylab("% Hit on the First Cast") +
+  labs(title = "% Hit the First Cast across Years/Species") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+LMB_First_GLMER_2 <- glmer(Rap_1 ~ Year * Lake + (1|Lake), family = binomial, data = LMB_First_Cast)
+summary(LMB_First_GLMER_2)
+anova(LMB_First_GLMER_2)
+Anova(LMB_First_GLMER_2) ## P = 0.0138 * ##
+emmeans(LMB_First_GLMER_2, list(pairwise ~ Year * Lake), adjust = "tukey")
+pwpp(LMB_First_GLMER_2)
+
+SMB_First_GLMER_2 <- glmer(Rap_1 ~ Year * Lake + (1|Lake), family = binomial, data = SMB_First_Cast)
+summary(SMB_First_GLMER_2)
+anova(SMB_First_GLMER_2)
+Anova(SMB_First_GLMER_2) ## P = 0.005323 ** ##
+emmeans(SMB_First_GLMER_2, list(pairwise ~ Year * Lake), adjust = "tukey") ## Nothing Relevant ##
+pwpp(SMB_First_GLMER_2)
+
+
+### By Lake ----
+
+#### Charleston ----
+
+Charles_First_Grouped_2 <- Charles_First_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+First_Charles_Plot_2 <- ggplot(Charles_First_Grouped_2, mapping = aes(x = Year, y = Percent_First_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  theme(axis.title.x = element_blank()) +
+  ylab("% Hit the First Cast") +
+  labs(title = "Charleston") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none") +
+  facet_wrap(~ Species)
+
+##### Stats ----
+
+LMB_Charles_First_GLMER_2 <- glmer(Rap_1 ~ Year + (1|Year), family = binomial, data = LMB_Charles_First)
+summary(LMB_Charles_First_GLMER_2)
+anova(LMB_Charles_First_GLMER_2)
+Anova(LMB_Charles_First_GLMER_2) ## P = 0.01043 * ##
+emmeans(LMB_Charles_First_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+SMB_Charles_First_GLMER_2 <- glmer(Rap_1 ~ Year + (1|Year), family = binomial, data = SMB_Charles_First)
+summary(SMB_Charles_First_GLMER_2)
+anova(SMB_Charles_First_GLMER_2)
+Anova(SMB_Charles_First_GLMER_2) ## P = 0.01896 * ##
+emmeans(SMB_Charles_First_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Opinicon ----
+
+Opin_First_Grouped_2 <- Opin_First_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+First_Opin_Plot_2 <- ggplot(Opin_First_Grouped_2, mapping = aes(x = Year, y = Percent_First_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  theme(axis.title.y = element_blank()) +
+  theme(axis.title.x = element_blank()) +
+  labs(title = "Opinicon") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  facet_wrap(~ Species) +
+  theme(legend.position = "none")
+
+##### Stats ----
+
+LMB_Opin_First_GLMER_2 <- glmer(Rap_1 ~ Year + (1|Year), family = binomial, data = LMB_Opin_First)
+summary(LMB_Opin_First_GLMER_2)
+anova(LMB_Opin_First_GLMER_2)
+Anova(LMB_Opin_First_GLMER_2) ## No Significance P = 0.6685 ##
+emmeans(LMB_Opin_First_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+SMB_Opin_First_GLMER_2 <- glmer(Rap_1 ~ Year + (1|Year), family = binomial, data = SMB_Opin_First)
+summary(SMB_Opin_First_GLMER_2)
+anova(SMB_Opin_First_GLMER_2)
+Anova(SMB_Opin_First_GLMER_2) ## No Significance P = 0.1336 ##
+emmeans(SMB_Opin_First_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Long ----
+
+Long_First_Grouped_2 <- Long_First_Cast %>%
+  group_by(Year, Lake) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+First_Long_Plot_2 <- ggplot(Long_First_Grouped_2, mapping = aes(x = Year, y = Percent_First_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Years") +
+  ylab("% Hit the First Cast") +
+  labs(title = "Long (LMB)") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none")
+
+##### Stats ----
+
+Long_First_GLMER_2 <- glmer(Rap_1 ~ Year + (1|Year), family = binomial, data = Long_First_Cast)
+summary(Long_First_GLMER_2)
+anova(Long_First_GLMER_2)
+Anova(Long_First_GLMER_2) ## P = 0.03905 * ##
+emmeans(Long_First_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Millers ----
+
+Millers_First_Grouped_2 <- Millers_First_Cast %>%
+  group_by(Year, Lake) %>%
+  dplyr::select(c("Rap_1")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit" = ~ sum(Rap_1 == 1),
+    "Percent_First_Cast" = ~ sum(Rap_1 ==1) / sum(!is.na(.)) * 100))
+
+First_Millers_Plot_2 <- ggplot(Millers_First_Grouped_2, mapping = aes(x = Year, y = Percent_First_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Years") +
+  theme(axis.title.y = element_blank()) +
+  labs(title = "Millers (SMB)") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none")
+
+##### Stats ----
+
+Millers_First_GLMER_2 <- glmer(Rap_1 ~ Year + (1|Year), family = binomial, data = Millers_First_Cast)
+summary(Millers_First_GLMER_2)
+anova(Millers_First_GLMER_2)
+Anova(Millers_First_GLMER_2) ## P = 0.02703 * ##
+emmeans(Millers_First_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Cowplot ----
+
+plot_grid(First_Charles_Plot_2, First_Opin_Plot_2, First_Long_Plot_2, First_Millers_Plot_2)
+
+# ANY CAST ----
+
+Combined_Any_Cast <- Combined_All_Mutated %>%
+  filter(Lake %in% c("Charleston", "Opinicon", "Long", "Millers")) %>%
+  filter(Hit %in% c(0, 1)) %>%
+  filter(Year %in% c("1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "2023", "2024")) %>%
+  filter(Nest_Tag != "928") %>%
+  filter(Initial_Stage %in% c("NEW", "1DE", "2DE", "3DE", "4DE","HATCH", "ESF", "BEF", "GEF", "GFIN", "BFIN")) %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers")))
+
+
+## Any - 90s/2020s ----
+
+### Overview ----
+
+Any_Cast_Grouped <- Combined_Any_Cast %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+ggplot(Any_Cast_Grouped, mapping = aes(x = Lake, y = Percent_Any_Cast, fill = Years, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = -0.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Lake") +
+  ylab("% Hit any Cast") +
+  labs(title = "% Hit any Cast across Years/Species") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+LMB_Any_Cast <- Combined_Any_Cast %>%
+  filter(Species == "LMB")
+
+LMB_Any_GLMER <- glmer(Hit ~ Years * Lake + (1|Lake), family = binomial, data = LMB_Any_Cast)
+summary(LMB_Any_GLMER)
+anova(LMB_Any_GLMER)
+Anova(LMB_Any_GLMER) ## No Significance P = 0.263907 ##
+emmeans(LMB_Any_GLMER, list(pairwise ~ Years * Lake), adjust = "tukey")
+
+SMB_Any_Cast <- Combined_Any_Cast %>%
+  filter(Species == "SMB")
+
+SMB_Any_GLMER <- glmer(Hit ~ Years * Lake + (1|Lake), family = binomial, data = SMB_Any_Cast)
+summary(SMB_Any_GLMER)
+anova(SMB_Any_GLMER)
+Anova(SMB_Any_GLMER) ## No Significance P = 0.27595 ##
+emmeans(SMB_Any_GLMER, list(pairwise ~ Years * Lake), adjust = "tukey")
+
+### By Lake ----
+
+Any_Breakdown <- Combined_Any_Cast %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_First_Cast" = ~ sum(Hit == 1) / sum(!is.na(.)) * 100))
+
+Any_Breakdown_2 <- Combined_Any_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_First_Cast" = ~ sum(Hit == 1) / sum(!is.na(.)) * 100))
+
+#### Charleston ----
+
+Charles_Any_Cast <- Combined_Any_Cast %>%
+  filter(Lake == "Charleston") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_Any_Grouped <- Charles_Any_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit == 1) / sum(!is.na(.)) * 100))
+
+
+Charles_Any_Sig_LMB <- data.frame(Lake = "Charleston", Percent_Any_Cast = 62.5, Years = c("90s", "2020s"), lab = "*",
+                                Species_2 = factor("Largemouth Bass", levels = c("Smallmouth Bass", "Largemouth Bass")))
+
+Charles_Any_Sig_SMB <- data.frame(Lake = "Charleston", Percent_Any_Cast = 91, Years = c("90s", "2020s"), lab = "*",
+                              Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass", "Largemouth Bass")))
+
+
+Any_Charles_Plot <- ggplot(Charles_Any_Grouped, mapping = aes(x = Years, y = Percent_Any_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  ylab("% Hit Any Cast") +
+  labs(title = "A") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  ylim(0, 100) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.title.y = element_text(size = 22),
+        axis.text.y = element_text(size = 22),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1)) +
+  geom_text(data = Charles_Any_Sig_LMB, label = "*", size = 22, aes(x = "2020s", y = 62.5)) +
+  geom_text(data = Charles_Any_Sig_SMB, label = "*", size = 22, aes(x = "90s", y = 90)) +
+  theme(legend.position = "none") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+##### LMB ----
+
+LMB_Charles_Any <- Charles_Any_Cast %>%
+  filter(Species == "LMB")
+
+LMB_Charles_Any_GLM <- glm(Hit ~ Years, family = quasibinomial, data = LMB_Charles_Any)
+summary(LMB_Charles_Any_GLM)
+anova(LMB_Charles_Any_GLM)
+Anova(LMB_Charles_Any_GLM)
+emmeans(LMB_Charles_Any_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(LMB_Charles_Any_GLM)
+
+## Section 2.3.6.1 Zuur et al. Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(LMB_Charles_Any_GLM, add.smooth = FALSE, which = 1)
+E <- resid(LMB_Charles_Any_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(LMB_Charles_Any$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(LMB_Charles_Any$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+##### SMB ----
+
+SMB_Charles_Any <- Charles_Any_Cast %>%
+  filter(Species == "SMB")
+
+SMB_Charles_Any_GLM <- glm(Hit ~ Years, family = binomial, data = SMB_Charles_Any)
+summary(SMB_Charles_Any_GLM) # Z-Value: 2.840 P-Value: 0.00451 *
+anova(SMB_Charles_Any_GLM)
+Anova(SMB_Charles_Any_GLM)
+emmeans(SMB_Charles_Any_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(SMB_Charles_Any_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(SMB_Charles_Any_GLM, add.smooth = FALSE, which = 1)
+E <- resid(SMB_Charles_Any_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Charles_Any$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(SMB_Charles_Any$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Opinicon ----
+
+Opin_Any_Cast <- Combined_Any_Cast %>%
+  filter(Lake == "Opinicon") %>%
+  filter(Nest_Tag != "294") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Any_Grouped <- Opin_Any_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit == 1) / sum(!is.na(.)) * 100))
+
+
+Opin_Any_Sig_LMB <- data.frame(Lake = "Opinicon", Percent_Any_Cast = 62.5, Years = c("90s", "2020s"), lab = "*",
+                                  Species_2 = factor("Largemouth Bass", levels = c("Smallmouth Bass", "Largemouth Bass")))
+
+
+Any_Opin_Plot <- ggplot(Opin_Any_Grouped, mapping = aes(x = Years, y = Percent_Any_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  labs(title = "B") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.title = element_text(size = 24),
+        legend.text = element_text(size = 22)) +
+  ylab("% Hit Any Cast") +
+  geom_text(data = Opin_Any_Sig_LMB, label = "*", size = 22, aes(x = "2020s", y = 62.5)) +
+  ylim(0, 100) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+##### LMB ----
+
+LMB_Opin_Any <- Opin_Any_Cast %>%
+  filter(Species == "LMB")
+
+LMB_Opin_Any_GLM <- glm(Hit ~ Years, family = quasibinomial, data = LMB_Opin_Any)
+summary(LMB_Opin_Any_GLM)
+anova(LMB_Opin_Any_GLM)
+Anova(LMB_Opin_Any_GLM)
+emmeans(LMB_Opin_Any_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(LMB_Opin_Any_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(LMB_Opin_Any_GLM, add.smooth = FALSE, which = 1)
+E <- resid(LMB_Opin_Any_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(LMB_Opin_Any$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(LMB_Opin_Any$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+##### SMB ----
+
+SMB_Opin_Any <- Opin_Any_Cast %>%
+  filter(Species == "SMB")
+
+SMB_Opin_Any_GLM <- glm(Hit ~ Years, family = binomial, data = SMB_Opin_Any)
+summary(SMB_Opin_Any_GLM)
+anova(SMB_Opin_Any_GLM)
+Anova(SMB_Opin_Any_GLM)
+emmeans(SMB_Opin_Any_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(SMB_Opin_Any_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(SMB_Opin_Any_GLM, add.smooth = FALSE, which = 1)
+E <- resid(SMB_Opin_Any_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(SMB_Opin_Any$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(SMB_Opin_Any$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Long ----
+
+Long_Any_Cast <- Combined_Any_Cast %>%
+  filter(Lake == "Long") %>%
+  mutate(Species_2 = case_when(Species == "LMB" ~ "Largemouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Largemouth Bass")))
+
+Long_Any_Grouped <- Long_Any_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+Any_Long_Plot <- ggplot(Long_Any_Grouped, mapping = aes(x = Years, y = Percent_Any_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  xlab("Years") +
+  ylab("% Hit Any Cast") +
+  ylim(0, 100) +
+  labs(title = "C") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        legend.position = "none",
+        axis.text.x = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1)) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+Long_Any_GLM <- glm(Hit ~ Years, family = binomial, data = Long_Any_Cast)
+summary(Long_Any_GLM) # No Significance P = 0.537
+anova(Long_Any_GLM)
+Anova(Long_Any_GLM) 
+emmeans(Long_Any_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Long_Any_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Long_Any_GLM, add.smooth = FALSE, which = 1)
+E <- resid(Long_Any_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(Long_Any_Cast$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(Long_Any_Cast$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Millers ----
+
+Millers_Any_Cast <- Combined_Any_Cast %>%
+  filter(Lake == "Millers") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass")) %>%
+  mutate(Species_2 = fct_relevel(Species_2, c("Smallmouth Bass")))
+
+Millers_Any_Grouped <- Millers_Any_Cast %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+Any_Millers_Plot <- ggplot(Millers_Any_Grouped, mapping = aes(x = Years, y = Percent_Any_Cast, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  xlab("Years") +
+  labs(title = "D") +
+  scale_fill_manual(values = c("#000000", "#bfbfbf")) +
+  theme(axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.text.x = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        legend.title = element_text(size = 24),
+        legend.text = element_text(size = 22),
+        panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        plot.title = element_text(hjust = 0, size = 24)) +
+  scale_x_discrete(labels = X_Text_Labels) +
+  ylim(0, 100) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+Millers_Any_GLM <- glm(Hit ~ Years, family = quasibinomial, data = Millers_Any_Cast)
+summary(Millers_Any_GLM) # No Significance P = 0.678
+anova(Millers_Any_GLM)
+Anova(Millers_Any_GLM)
+emmeans(Millers_Any_GLM, list(pairwise ~ Years), adjust = "tukey")
+
+##### Diagnostics ----
+
+par(mfrow=c(2,2))
+plot(Millers_Any_GLM)
+
+## Section 2.3.6.1 Zuur et al Mixed Effects Model Book - Model Validation ##
+
+op <- par(mfrow = c(2, 2), mar = c(5, 4, 1, 2))
+plot(Millers_Any_GLM, add.smooth = FALSE, which = 1)
+E <- resid(Millers_Any_GLM)
+hist(E, xlab = "Residuals", main = "")
+plot(Millers_Any_Cast$Rap_1, E, xlab = "First Cast",
+     ylab = "Residuals")
+plot(Millers_Any_Cast$Years, E, xlab = "Years",
+     ylab = "Residuals")
+par(op)
+
+
+#### Cowplot ----
+
+plot_grid(Any_Charles_Plot, Any_Opin_Plot, Any_Long_Plot, Any_Millers_Plot)
+
+## Any - By Each Year ----
+
+### Overview ----
+
+Any_Cast_Grouped_2 <- Combined_Any_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+ggplot(Any_Cast_Grouped_2, mapping = aes(x = Lake, y = Percent_Any_Cast, fill = Year, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = -0.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Lake") +
+  ylab("% Hit any Cast") +
+  labs(title = "% Hit any Cast across Years/Species") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+LMB_Any_GLMER_2 <- glmer(Hit ~ Year * Lake + (1|Lake), family = binomial, data = LMB_Any_Cast)
+summary(LMB_Any_GLMER_2)
+anova(LMB_Any_GLMER_2)
+Anova(LMB_Any_GLMER_2) ## No Significance P = 0.626612 ##
+emmeans(LMB_Any_GLMER_2, list(pairwise ~ Year * Lake), adjust = "tukey")
+
+SMB_Any_GLMER_2 <- glmer(Hit ~ Year * Lake + (1|Lake), family = binomial, data = SMB_Any_Cast)
+summary(SMB_Any_GLMER_2)
+anova(SMB_Any_GLMER_2)
+Anova(SMB_Any_GLMER_2) ## No Significance P = 0.8073 ##
+emmeans(SMB_Any_GLMER_2, list(pairwise ~ Year * Lake), adjust = "tukey")
+
+### By Lake ----
+
+#### Charleston ----
+
+Charles_Any_Grouped_2 <- Charles_Any_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+Any_Charles_Plot_2 <- ggplot(Charles_Any_Grouped_2, mapping = aes(x = Year, y = Percent_Any_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  theme(axis.title.x = element_blank()) +
+  ylab("% Hit any Cast") +
+  labs(title = "Charleston") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none") +
+  facet_wrap(~ Species)
+
+##### Stats ----
+
+LMB_Charles_Any_GLMER_2 <- glmer(Hit ~ Year + (1|Year), family = binomial, data = LMB_Charles_Any)
+summary(LMB_Charles_Any_GLMER_2)
+anova(LMB_Charles_Any_GLMER_2)
+Anova(LMB_Charles_Any_GLMER_2) ## P = 0.01426 * ##
+emmeans(LMB_Charles_Any_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+SMB_Charles_Any_GLMER_2 <- glmer(Hit ~ Year + (1|Year), family = binomial, data = SMB_Charles_Any)
+summary(SMB_Charles_Any_GLMER_2)
+anova(SMB_Charles_Any_GLMER_2)
+Anova(SMB_Charles_Any_GLMER_2) ## No Significance P = 0.1623 ##
+emmeans(SMB_Charles_Any_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Opinicon ----
+
+Opin_Any_Grouped_2 <- Opin_Any_Cast %>%
+  group_by(Year, Lake, Species) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+Any_Opin_Plot_2 <- ggplot(Opin_Any_Grouped_2, mapping = aes(x = Year, y = Percent_Any_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  theme(axis.title.x = element_blank()) +
+  theme(axis.title.y = element_blank()) +
+  labs(title = "Opinicon") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none") +
+  facet_wrap(~ Species)
+
+##### Stats ----
+
+LMB_Opin_Any_GLMER_2 <- glmer(Hit ~ Year + (1|Year), family = binomial, data = LMB_Opin_Any)
+summary(LMB_Opin_Any_GLMER_2)
+anova(LMB_Opin_Any_GLMER_2)
+Anova(LMB_Opin_Any_GLMER_2) ## No Significance P = 0.06891 ##
+emmeans(LMB_Opin_Any_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+SMB_Opin_Any_GLMER_2 <- glmer(Hit ~ Year + (1|Year), family = binomial, data = SMB_Opin_Any)
+summary(SMB_Opin_Any_GLMER_2)
+anova(SMB_Opin_Any_GLMER_2)
+Anova(SMB_Opin_Any_GLMER_2) ## No Significance P = 0.967 ##
+emmeans(SMB_Opin_Any_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Long ----
+
+Long_Any_Grouped_2 <- Long_Any_Cast %>%
+  group_by(Year, Lake) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+Any_Long_Plot_2 <- ggplot(Long_Any_Grouped_2, mapping = aes(x = Year, y = Percent_Any_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Years") +
+  ylab("% Hit any Cast") +
+  labs(title = "Long (LMB)") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none")
+
+##### Stats ----
+
+Long_Any_GLMER_2 <- glmer(Hit ~ Year + (1|Year), family = binomial, data = Long_Any_Cast)
+summary(Long_Any_GLMER_2)
+anova(Long_Any_GLMER_2)
+Anova(Long_Any_GLMER_2) ## No Significance P = 0.4656 ##
+emmeans(Long_Any_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Millers ----
+
+Millers_Any_Grouped_2 <- Millers_Any_Cast %>%
+  group_by(Year, Lake) %>%
+  dplyr::select(c("Hit")) %>%
+  summarise_all(list(
+    "Total_Fish" = ~ sum(!is.na(.)),
+    "Hit_Any" = ~ sum(Hit == 1),
+    "Percent_Any_Cast" = ~ sum(Hit ==1) / sum(!is.na(.)) * 100))
+
+Any_Millers_Plot_2 <- ggplot(Millers_Any_Grouped_2, mapping = aes(x = Year, y = Percent_Any_Cast, fill = Lake, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Years") +
+  theme(axis.title.y = element_blank()) +
+  labs(title = "Millers (SMB)") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none")
+
+##### Stats ----
+
+Millers_Any_GLMER_2 <- glmer(Hit ~ Year + (1|Year), family = binomial, data = Millers_Any_Cast)
+summary(Millers_Any_GLMER_2)
+anova(Millers_Any_GLMER_2)
+Anova(Millers_Any_GLMER_2) ## No Significance P = 0.822 ##
+emmeans(Millers_Any_GLMER_2, list(pairwise ~ Year), adjust = "tukey")
+
+
+#### Cowplot ----
+
+plot_grid(Any_Charles_Plot_2, Any_Opin_Plot_2, Any_Long_Plot_2, Any_Millers_Plot_2)
+
+
+# AFS Plots ----
+
+## Visual TL ----
+
+### SMB ----
+
+SMB_Visual <- All_Visual %>%
+  filter(Species == "SMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+SMB_Vis_Plot <- ggplot(SMB_Visual, mapping = aes(x = Lake, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.2, jitter.height = 0.2), alpha = 0.5) +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Smallmouth Bass") +
+  ylab("Total Length") +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(9, 12, 15, 18, 21)) +
+  theme(legend.position = "none") +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(9, 20))
+
+### LMB ----
+
+LMB_Visual <- All_Visual %>%
+  filter(Species == "LMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+LMB_Vis_Plot <- ggplot(LMB_Visual, mapping = aes(x = Lake, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.2, jitter.height = 0.2), alpha = 0.5) +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Largemouth Bass") +
+  ylab("Total Length") +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(9, 12, 15, 18, 21)) +
+  theme(axis.title.y = element_blank()) +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(9, 20))
+
+plot_grid(SMB_Vis_Plot, LMB_Vis_Plot, align = "h")
+
+
+## Egg Score ----
+
+### LMB ----
+
+LMB_ES <- All_ES %>%
+  filter(Species == "LMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+LMB_ES_Plot <- ggplot(LMB_ES, mapping = aes(x = Lake, y = ES, color = Years, fill = Years)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.1), alpha = 1) +
+  ylab("Egg Scores") +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Largemouth Bass") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(axis.title.y = element_blank()) +
+  theme(axis.title.x = element_blank())
+
+### SMB ----
+
+SMB_ES <- All_ES %>%
+  filter(Species == "SMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+SMB_ES_Plot <- ggplot(SMB_ES, mapping = aes(x = Lake, y = ES, color = Years, fill = Years)) +
+  geom_count(position = position_jitterdodge(jitter.width = 0.1), alpha = 1) +
+  ylab("Egg Scores") +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Smallmouth Bass") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(legend.position = "none") +
+  theme(axis.title.x = element_blank())
+
+plot_grid(SMB_ES_Plot, LMB_ES_Plot)
+
+## TAB ----
+
+### SMB ----
+
+SMB_TAB <- All_TAB %>%
+  filter(Species == "SMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon")))
+
+SMB_TAB_Plot_2 <- ggplot(SMB_TAB, mapping = aes(x = Lake, y = TABs, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.2), alpha = 0.5) +
+  ylab("TAB Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Smallmouth Bass") +
+  theme(legend.position = "none") +
+  scale_x_discrete(labels = c("Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(legend.position = "none") +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(0, 40))
+  
+### LMB ----
+
+LMB_TAB <- All_TAB %>%
+  filter(Species == "LMB") %>%
+  filter(Lake == "Opinicon")
+
+LMB_TAB_Plot_2 <- ggplot(LMB_TAB, mapping = aes(x = Lake, y = TABs, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.2), alpha = 0.5) +
+  ylab("TAB Scores") +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Largemouth Bass") +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  theme(legend.position = "none") +
+  scale_x_discrete(labels = c("Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(axis.title.y = element_blank()) +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(0, 40))
+
+plot_grid(SMB_TAB_Plot, LMB_TAB_Plot, align = "h")
+
+## First Cast ----
+
+### SMB ----
+
+SMB_First_Cast <- First_Cast_Grouped %>%
+  filter(Species == "SMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+SMB_First_Plot <- ggplot(SMB_First_Cast, mapping = aes(x = Lake, y = Percent_First_Cast, fill = Years, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5, size = 10) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Lake") +
+  ylab("% Hit on the First Cast") +
+  labs(title = "Smallmouth Bass") +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100)) +
+  theme(legend.position = "none") +
+  theme(axis.title.x = element_blank()) +
+  scale_y_continuous(breaks = seq(0, 60, by = 10)) +
+  ylim(0, 60)
+
+### LMB ----
+
+LMB_First_Cast <- First_Cast_Grouped %>%
+  filter(Species == "LMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+LMB_First_Plot <- ggplot(LMB_First_Cast, mapping = aes(x = Lake, y = Percent_First_Cast, fill = Years, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5, size = 10) +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Lake") +
+  ylab("% Hit on the First Cast") +
+  labs(title = "Largemouth Bass") +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100)) +
+  theme(axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank()) +
+  theme(axis.title.x = element_blank()) +
+  scale_y_continuous(breaks = seq(0, 60, by = 10)) +
+  ylim(0, 60)
+
+plot_grid(SMB_First_Plot, LMB_First_Plot)
+
+## Any Cast ----
+
+### SMB ----
+
+SMB_Any_Cast <- Any_Cast_Grouped %>%
+  filter(Species == "SMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+SMB_Any_Plot <- ggplot(SMB_Any_Cast, mapping = aes(x = Lake, y = Percent_Any_Cast, fill = Years, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  xlab("Lake") +
+  ylab("% Hit any Cast") +
+  labs(title = "Smallmouth Bass") +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100)) +
+  theme(legend.position = "none") +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(30, 100))
+
+### LMB ----
+
+LMB_Any_Cast <- Any_Cast_Grouped %>%
+  filter(Species == "LMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon")))
+
+LMB_Any_Plot <- ggplot(LMB_Any_Cast, mapping = aes(x = Lake, y = Percent_Any_Cast, fill = Years, label = Total_Fish)) +
+  geom_bar(position = "Dodge", stat = "identity") +
+  geom_text(position = position_dodge(width = .9), vjust = 1.5) +
+  xlab("Lake") +
+  ylab("% Hit any Cast") +
+  labs(title = "Largemouth Bass") +
+  scale_x_discrete(labels = c("Control", "Site 1: Angling", "Site 2: Angling")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100)) +
+  theme(axis.title.y = element_blank()) +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(30, 100))
+
+plot_grid(SMB_Any_Plot, LMB_Any_Plot)
