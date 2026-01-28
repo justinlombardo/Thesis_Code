@@ -1,0 +1,3858 @@
+
+# Working Directory ----
+
+getwd()
+
+setwd("C:/Users/justin9/Box/QUBS_Bass_Files/Justin's_QUBS_Files/Long Term Angling Impact Study (Thesis)/R Analyses")
+
+# Packages ----
+
+install.packages("dplyr")
+install.packages("tidyverse")
+install.packages("ggplot2")
+install.packages("car")
+install.packages("scales")
+install.packages("ggh4x")
+install.packages("emmeans")
+install.packages("lme4")
+install.packages("lmerTest")
+install.packages("MuMIn")
+install.packages("cowplot")
+install.packages("gcookbook")
+install.packages("multcomp")
+install.packages("multcompView")
+install.packages("styler")
+install.packages("rstatix")
+install.packages("Rmisc")
+install.packages("ordinal")
+install.packages("AER")
+install.packages("dgof")
+install.packages("Matching")
+install.packages("egg")
+install.packages("moments")
+install.packages("FSA")
+install.packages("RFishBC")
+install.packages("segmented")
+install.packages("FSAdata")
+install.packages("nlstools")
+install.packages("purrr")
+install.packages("minpack.lm")
+install.packages("nlme")
+
+
+library(readr)
+library(dplyr)
+library(tidyverse)
+library(ggplot2)
+library(car)
+library(scales)
+library(ggh4x)
+library(emmeans)
+library(lmerTest)
+library(lme4)
+library(MuMIn)
+library(cowplot)
+library(gcookbook)
+library(multcomp)
+library(multcompView)
+library(styler)
+library(rstatix)
+library(Rmisc)
+library(ordinal)
+library(AER)
+library(dgof)
+library(Matching)
+library(egg)
+library(moments)
+library(FSA)
+library(RFishBC)
+library(segmented)
+library(FSAdata)
+library(nlstools)
+library(purrr)
+library(minpack.lm)
+library(nlme)
+
+# Import Data ----
+
+Data_2024 <- read_csv("Data_2024(2).csv", col_types = cols(Totals = col_integer(), 
+                                                           Year = col_factor(levels = c("2024")), 
+                                                           Counted = col_factor(levels = c("Y")), 
+                                                           Date = col_date(format = "%m/%d/%Y"), 
+                                                           Lake = col_factor(levels = c("Opinicon", 
+                                                                                        "Charleston", "Millers", "Long")), 
+                                                           Site = col_factor(levels = c("Bridge End North", 
+                                                                                        "Bridge End South", "Deadlock Bay", 
+                                                                                        "Democrat", "Eight Acre", "Falls End North", 
+                                                                                        "Falls End South", "Goat Island", 
+                                                                                        "Hoffman Island", "Huckleberry Island", 
+                                                                                        "Hughson Island", "NE Fisher", "NW Fisher", 
+                                                                                        "SE Fisher", "SW Fisher", "Osprey", 
+                                                                                        "Pond", "Sheep Island", "Snake Island", 
+                                                                                        "To Boat", "To Dock: Far", "To Dock: Near", "Boathouse Cove",
+                                                                                        "Buck", "Bullhead Point", "Campsite 51", "Coveys Gap",
+                                                                                        "Deer Island", "Henrys Cove", "La Rose Bay", "Larkin Bay",
+                                                                                        "North of Skycroft", "Telephone Bay")), 
+                                                           Species = col_factor(levels = c("LMB", 
+                                                                                           "SMB")), Sex = col_factor(levels = c("M")), 
+                                                           Nest_Tag = col_integer(), Depth = col_number(), 
+                                                           Visual_TL = col_integer(), Spawn = col_date(format = "%m/%d/%Y"), 
+                                                           ES = col_integer(), Initial_Stage = col_character(), 
+                                                           PA = col_factor(levels = c("P", "A")), 
+                                                           HW = col_factor(levels = c("BM", "BML", "BR", "CM", "LBL",
+                                                                                      "LC", "LL", "LML", "LR", "N", "R",
+                                                                                      "UL", "ULL", "UM", "UM + UL", "UML",
+                                                                                      "UR", "UR + UL")), BPA = col_integer(), 
+                                                           Yawns = col_integer(), Rushes = col_integer(), 
+                                                           Hits = col_integer(), TAB = col_integer(), 
+                                                           Angler = col_factor(levels = c("Justin", 
+                                                                                          "Dave", "Sam", "Kyle", "Liam", "Joel", 
+                                                                                          "Reace", "Sam")), 
+                                                           TL = col_integer(), TL_Inches = col_number(), 
+                                                           Rap_1 = col_integer(), Rap_2 = col_integer(), 
+                                                           Rap_3 = col_integer(), Rap_4 = col_integer(), 
+                                                           Rap_5 = col_integer(), Jig_1 = col_integer(), 
+                                                           Jig_2 = col_integer(), Jig_3 = col_integer(), 
+                                                           Jig_4 = col_integer(), Jig_5 = col_integer(), 
+                                                           Worm_1 = col_integer(), Worm_2 = col_integer(), 
+                                                           Worm_3 = col_integer(), Worm_4 = col_integer(), 
+                                                           Worm_5 = col_integer(), Bites = col_integer(), Casts = col_integer(), 
+                                                           Proportion = col_number(), 
+                                                           Hit = col_integer(), Catch = col_integer(), 
+                                                           Perfect = col_factor(levels = c("Y")), 
+                                                           Comments2 = col_character(), Aging_ID = col_integer(), Age = col_integer()))
+
+
+Data_2023 <- read_csv("Data_2023(5).csv", col_types = cols(Totals = col_integer(), 
+                                                           Year = col_factor(levels = c("2023")), 
+                                                           Counted = col_factor(levels = c("Y")), 
+                                                           Date = col_date(format = "%m/%d/%Y"), 
+                                                           Lake = col_factor(levels = c("Opinicon", 
+                                                                                        "Charleston", "Millers", "Long")), 
+                                                           Site = col_factor(levels = c("Bridge End North", 
+                                                                                        "Bridge End South", "Deadlock Bay", 
+                                                                                        "Democrat", "Eight Acre", "Falls End North", 
+                                                                                        "Falls End South", "Goat Island", 
+                                                                                        "Hoffman Island", "Huckleberry Island", 
+                                                                                        "Hughson Island", "NE Fisher", "NW Fisher", 
+                                                                                        "SE Fisher", "SW Fisher", "Osprey Rocks", 
+                                                                                        "Pond", "Sheep Island", "Snake Island", 
+                                                                                        "To Boat", "To Dock: Far", "To Dock: Near")), 
+                                                           Species = col_factor(levels = c("LMB", 
+                                                                                           "SMB")), Sex = col_factor(levels = c("M")), 
+                                                           Nest_Tag = col_integer(), Depth = col_number(), 
+                                                           Visual_TL = col_integer(), Spawn = col_date(format = "%m/%d/%Y"), 
+                                                           ES = col_integer(), Initial_Stage = col_character(), 
+                                                           PA = col_factor(levels = c("P", "A")), 
+                                                           HW = col_factor(levels = c("N", "N (5/15)", 
+                                                                                      "Y", "Y L", "Y LL", "Y LL/UL", "Y LM", 
+                                                                                      "Y LR", "Y LR (5/15)", "Y R", "Y UL", 
+                                                                                      "Y UL/LL", "Y UR", "Y UR (5/15)", 
+                                                                                      "Y UR/UL")), BPA = col_integer(), 
+                                                           Yawns = col_integer(), Rushes = col_integer(), 
+                                                           Hits = col_integer(), TAB = col_integer(), 
+                                                           Angler = col_factor(levels = c("Justin", 
+                                                                                          "Dave", "Sam", "Aidan", "Jim", "Joel", 
+                                                                                          "Kevin", "Steve")), TL = col_integer(), TL_Inches = col_number(), 
+                                                           Rap_1 = col_integer(), Rap_2 = col_integer(), 
+                                                           Rap_3 = col_integer(), Rap_4 = col_integer(), 
+                                                           Rap_5 = col_integer(), Jig_1 = col_integer(), 
+                                                           Jig_2 = col_integer(), Jig_3 = col_integer(), 
+                                                           Jig_4 = col_integer(), Jig_5 = col_integer(), 
+                                                           Worm_1 = col_integer(), Worm_2 = col_integer(), 
+                                                           Worm_3 = col_integer(), Worm_4 = col_integer(), 
+                                                           Worm_5 = col_integer(), Bites = col_integer(), Casts = col_integer(), 
+                                                           Proportion = col_number(), 
+                                                           Hit = col_integer(), Catch = col_integer(), 
+                                                           Perfect = col_factor(levels = c("Y")), 
+                                                           Comments2 = col_character(), Aging_ID = col_integer(), Age = col_integer()))
+
+
+Data_2000s <- read_csv("Data_2000s(6).csv", col_types = cols(Totals = col_integer(), 
+                                                             Year = col_factor(levels = c("1999")), 
+                                                             Counted = col_factor(levels = c("Y")), 
+                                                             Date = col_date(format = "%m/%d/%Y"), 
+                                                             Lake = col_factor(levels = c("Bob's", 
+                                                                                          "Buck", "Charleston", "Crotch", 
+                                                                                          "Devil", "Loughborough", "Opinicon", 
+                                                                                          "Sand", "Wolfe")), Site = col_factor(levels = c("Colonel Island", 
+                                                                                                                                          "Fisher Island", "Governor's Island", 
+                                                                                                                                          "Gull Creek Shore", "Inside", 
+                                                                                                                                          "Inside-Amy's Shore", "Inside-Bateman Is.", 
+                                                                                                                                          "Inside-Brant's Island", "Inside-Center Islands", 
+                                                                                                                                          "Inside-Island", "Inside-L.Porcupine Island", 
+                                                                                                                                          "Inside-L.Porcupine Point", "Inside-Lost Bay Mainland", 
+                                                                                                                                          "Inside-Long Island Bay", "Inside-Mainland", 
+                                                                                                                                          "Lee's Bay", "Narrows", "Outside", 
+                                                                                                                                          "Outside-Bay Island", "Outside-Birch Island", 
+                                                                                                                                          "Outside-Birch Mainland", "Outside-Island", 
+                                                                                                                                          "Outside-Mainland", "Outside-Mainland Bay", 
+                                                                                                                                          "Outside-Mainland SW", "Outside-Turnip Is.")), 
+                                                             Species = col_factor(levels = c("LMB", 
+                                                                                             "SMB")), Sex = col_factor(levels = c("M")), 
+                                                             Nest_Tag = col_character(), Depth = col_number(), 
+                                                             Visual_TL = col_integer(), Spawn = col_date(format = "%m/%d/%Y"), 
+                                                             ES = col_integer(), Initial_Stage = col_factor(levels = c("1DE", 
+                                                                                                                       "2DE", "3DE", "ESF", "BFAN", 
+                                                                                                                       "BFAS", "BFIN", "HATCH", "NEW")), 
+                                                             PA = col_character(), HW = col_factor(levels = c("Y L", 
+                                                                                                              "Y LL", "Y LM", "Y LR", "Y M", 
+                                                                                                              "Y UL", "Y UM", "Y UR")), BPA = col_integer(), 
+                                                             Yawns = col_integer(), Rushes = col_integer(), 
+                                                             Hits = col_integer(), TAB = col_integer(), 
+                                                             Angler = col_character(), TL = col_integer(), TL_Inches = col_number(), 
+                                                             Rap_1 = col_integer(), Rap_2 = col_integer(), 
+                                                             Rap_3 = col_integer(), Rap_4 = col_integer(), 
+                                                             Rap_5 = col_integer(), Jig_1 = col_integer(), 
+                                                             Jig_2 = col_integer(), Jig_3 = col_integer(), 
+                                                             Jig_4 = col_integer(), Jig_5 = col_integer(), 
+                                                             Worm_1 = col_integer(), Worm_2 = col_integer(), 
+                                                             Worm_3 = col_integer(), Worm_4 = col_integer(),
+                                                             Bites = col_integer(), Casts = col_integer(), Proportion = col_number(),
+                                                             Worm_5 = col_integer(), Hit = col_integer(), Catch = col_integer(), 
+                                                             Perfect = col_factor(levels = c("Y")), 
+                                                             Comments2 = col_character(), Aging_ID = col_integer(), Age = col_integer()))
+
+
+Data_90s <- read_csv("Data_90s(16).csv", col_types = cols(Totals = col_integer(), 
+                                                          Year = col_factor(levels = c("1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998")), 
+                                                          Counted = col_character(), 
+                                                          Date = col_date(format = "%m/%d/%Y"), 
+                                                          Lake = col_factor(levels = c("Charleston", 
+                                                                                       "Long", "Millers", "Opinicon")), 
+                                                          Site = col_factor(levels = c("Austen Island", "Barrel Pt", 
+                                                                                       "Big Rocky Pt", "Birch/Stumpy", 
+                                                                                       "Birch Bay", "BNR Pt", "Boathouse", "Bridge End North", "Bridge End South", 
+                                                                                       "Brooks Channel", "BRP", "Cabin Bay", "Camelot", "Condo Lodge", "Cow Island", 
+                                                                                       "Crappie Rocks", "Crozier Island", "Deadlock Bay", "Democrat", "Earl Shore", "East Side",
+                                                                                       "Eight Acre", "Falls End North", "Falls End South", "Far End", "Fisher", "Goat Island", 
+                                                                                       "Hoffman Island", "Hornaday's", "Huckleberry Island", "Hughson Island", "Joe's Pt", "Little Rocky Point", 
+                                                                                       "Lundell's", "NE Hogback", "NW Hogback", "OPOC", "Osprey Rocks", "Pat's Bay", "Penn Bay", 
+                                                                                       "Piglet", "Public Beach", "Red Cloud", "Sandy Bay", "SE Hogback", "Shaker", "Sheep Island", 
+                                                                                       "Snake Island", "Spruce Pt", "Station Bay", "Stumpy Bar", "Stumpy Bay", "SW Hogback", "Telephone",
+                                                                                       "Turtle Hill", "West Side", "Whisp Pines")), 
+                                                          Species = col_factor(levels = c("LMB", 
+                                                                                          "SMB")), Sex = col_factor(levels = c("F", "F-IM", "IM", "M", 
+                                                                                                                               "M/F")), Nest_Tag = col_integer(), 
+                                                          Depth = col_number(), Visual_TL = col_integer(), 
+                                                          Spawn = col_date(format = "%m/%d/%Y"), ES = col_integer(), 
+                                                          Initial_Stage = col_factor(levels = c("1DE", "2DE", "3DE", "BEF", 
+                                                                                                "BFIN", "ESF", "GEF", "GFIN", "HATCH", "NEW")), 
+                                                          PA = col_factor(levels = c("P")), 
+                                                          HW = col_character(), BPA = col_integer(), 
+                                                          Comments = col_character(), Yawns = col_integer(), 
+                                                          Rushes = col_integer(), Hits = col_integer(), 
+                                                          TAB = col_integer(), Angler = col_character(), 
+                                                          TL = col_integer(), TL_Inches = col_number(), Rap_1 = col_integer(), 
+                                                          Rap_2 = col_integer(), Rap_3 = col_integer(), 
+                                                          Rap_4 = col_integer(), Rap_5 = col_integer(), 
+                                                          Jig_1 = col_integer(), Jig_2 = col_integer(), 
+                                                          Jig_3 = col_integer(), Jig_4 = col_integer(), 
+                                                          Jig_5 = col_integer(), Worm_1 = col_integer(), 
+                                                          Worm_2 = col_integer(), Worm_3 = col_integer(), 
+                                                          Worm_4 = col_integer(), Worm_5 = col_integer(),
+                                                          Bites = col_integer(), Casts = col_integer(), Proportion = col_number(),
+                                                          Hit = col_integer(), Catch = col_integer(), 
+                                                          Perfect = col_factor(levels = c("Y")), Comments2 = col_character(), 
+                                                          Aging_ID = col_integer(), Age = col_integer()))
+
+
+Data_Scale_Age <- read_csv("Data_Scale_Age(6).csv", 
+                           col_types = cols(id = col_integer(), Year = col_factor(levels = c("1993", 
+                                                                                              "1995", "1996", "2023", "2024")),
+                                            Lake = col_factor(levels = c("Charleston", 
+                                                                         "Long", "Millers", "Opinicon")),
+                                            species = col_factor(levels = c("SMB", 
+                                                                            "LMB")), TL = col_integer(), 
+                                            Ager_1 = col_integer(), Confidence = col_integer(), 
+                                            Ager_2 = col_integer(), Confidence2 = col_integer(), 
+                                            agecap = col_integer(), Agree = col_integer(), 
+                                            `One_Off` = col_integer(), 
+                                            `Two_Off` = col_integer(), 
+                                            `Three_Plus_Off` = col_integer(), anu1 = col_number(), 
+                                            anu2 = col_number(), anu3 = col_number(), 
+                                            anu4 = col_number(), anu5 = col_number(), 
+                                            anu6 = col_number(), anu7 = col_number(), 
+                                            anu8 = col_number(), anu9 = col_number(), 
+                                            anu10 = col_number(), anu11 = col_number(), anu12 = col_number(),
+                                            anu13 = col_number(), Q_Score = col_integer(),
+                                            Omission = col_integer(), Revisited = col_integer(), 
+                                            Notes = col_character()))
+
+
+Data_Tracing_Age <- read_csv("Data_Tracing_Age(1).csv", 
+                             col_types = cols(id = col_integer(), 
+                                              Year = col_factor(levels = c("1994", 
+                                                                           "1995", "1996", "1997", "1998")), 
+                                              Lake = col_factor(levels = c("Charleston", 
+                                                                           "Opinicon", "Long", "Millers")), 
+                                              species = col_factor(levels = c("SMB", 
+                                                                              "LMB")), TL = col_integer(), 
+                                              Ager_1 = col_integer(), Confidence = col_integer(), 
+                                              Ager_2 = col_integer(), Confidence2 = col_integer(), 
+                                              agecap = col_integer(), Agree = col_integer(), 
+                                              One_Off = col_integer(), Two_Off = col_integer(), 
+                                              Three_Plus_Off = col_integer(), anu1 = col_number(), 
+                                              anu2 = col_number(), anu3 = col_number(), 
+                                              anu4 = col_number(), anu5 = col_number(), 
+                                              anu6 = col_number(), anu7 = col_number(), 
+                                              anu8 = col_number(), anu9 = col_number(), 
+                                              anu10 = col_number(), anu11 = col_number(), 
+                                              anu12 = col_number(), anu13 = col_number(), 
+                                              Q_Score = col_integer(), Omission = col_integer(), 
+                                              Revisited = col_integer(), Notes = col_character()))
+
+
+
+
+## Altering ----
+
+## TL Dataset ##
+
+Combined_All <- rbind(Data_90s, Data_2000s, Data_2023, Data_2024)
+
+Combined_All_Mutated <- Combined_All %>%
+  mutate(Years = case_when(Year == "1991" ~ "90s",
+                           Year == "1992" ~ "90s",
+                           Year == "1993" ~ "90s",
+                           Year == "1994" ~ "90s",
+                           Year == "1995" ~ "90s",
+                           Year == "1996" ~ "90s",
+                           Year == "1997" ~ "90s",
+                           Year == "1998" ~ "90s",
+                           Year == "1999" ~ "90s",
+                           Year == "2023" ~ "2020s",
+                           Year == "2024" ~ "2020s")) %>%
+  mutate(Response = case_when(TAB > 0 ~ 1,
+                              TAB == 0 ~ 0)) %>%
+  mutate(Years = fct_relevel(Years, c("90s", "2020s")))
+
+Adjusted_TAB <- Combined_All_Mutated %>%
+  mutate(TABs = case_when(Years == "90s" & Lake == "Opinicon" ~ TAB * 1,
+                          Years == "2020s" & Lake == "Opinicon" ~ TAB * 1,
+                          Years == "90s" & Lake == "Charleston" & Species == "SMB" ~ TAB * 1,
+                          Years == "2020s" & Lake == "Charleston" & Species == "SMB" ~ TAB * 2))
+
+X_Text_Labels <- c("1990s", "2020s")
+
+## Age and Growth ##
+
+Combined_Scale_Age <- Data_Scale_Age %>%
+  mutate(Years = case_when(Year == "1993" ~ "90s",
+                           Year == "1995" ~ "90s",
+                           Year == "1996" ~ "90s",
+                           Year == "2023" ~ "2020s",
+                           Year == "2024" ~ "2020s")) %>%
+  mutate(Years = fct_relevel(Years, c("90s", "2020s"))) %>%
+  filter(agecap >= 1)
+
+
+
+Data_Scale_Age_2020s <- Data_Scale_Age %>%
+  filter(Year %in% c("2023", "2024"))
+
+Combined_Age_Data <- rbind(Data_Scale_Age_2020s, Data_Tracing_Age)
+
+Age_Data <- Combined_Age_Data %>%
+  mutate(Years = case_when(Year == "1994" ~ "90s",
+                           Year == "1995" ~ "90s",
+                           Year == "1996" ~ "90s",
+                           Year == "1997" ~ "90s",
+                           Year == "1998" ~ "90s",
+                           Year == "2023" ~ "2020s",
+                           Year == "2024" ~ "2020s")) %>%
+  mutate(Years = fct_relevel(Years, c("90s", "2020s"))) %>%
+  filter(agecap >= 1)
+
+
+# TOTAL LENGTH ----
+
+## Prep ----
+
+All_TL <- Combined_All_Mutated %>%
+  filter(TL > 0) %>%
+  filter(Species %in% c("SMB", "LMB")) %>%
+  filter(Lake %in% c("Charleston", "Opinicon", "Long", "Millers")) %>%
+  filter(Nest_Tag != "928") %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers")))
+
+All_Visual <- Combined_All_Mutated %>%
+  filter(Visual_TL > 0) %>%
+  filter(Species %in% c("SMB", "LMB")) %>%
+  filter(Lake %in% c("Charleston", "Opinicon", "Long", "Millers")) %>%
+  filter(Nest_Tag != "928") %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers")))
+
+Combined_Lengths <- All_Visual %>%
+  filter(TL_Inches >= 0)
+
+### Vis/Actual - 90s ----
+
+Combined_Lengths_90s <- Combined_Lengths %>%
+  filter(Years == "90s")
+
+ggplot(Combined_Lengths_90s, mapping = aes(x = Visual_TL, y = TL_Inches)) +
+  geom_point() +
+  geom_jitter(width = 0.2, alpha = 0.5) +
+  geom_smooth() +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Visual Total Length") +
+  ylab("Total Length") +
+  labs(title = "1990s Visual Estimate Validation") +
+  theme(plot.title = element_text(hjust = 0.5))
+
+#### Stats ----
+
+Lm_Combined_Lengths_90s <- lm(TL_Inches ~ Visual_TL, data = Combined_Lengths_90s)
+summary(Lm_Combined_Lengths_90s)$r.squared ## 0.886 ##
+
+cor(Combined_Lengths_90s$Visual_TL, Combined_Lengths_90s$TL_Inches, method = "spearman")
+## 0.938 Very Strong ##
+
+cor.test(formula = ~ Visual_TL + TL_Inches, data = Combined_Lengths_90s)
+## 0.95 P = < 0.001 *** ##
+
+### Vis/Actual - 2020s ----
+
+Combined_Lengths_2020s <- Combined_Lengths %>%
+  filter(Years == "2020s")
+
+ggplot(Combined_Lengths_2020s, mapping = aes(x = Visual_TL, y = TL_Inches)) +
+  geom_point() +
+  geom_jitter(width = 0.2, alpha = 0.5) +
+  geom_smooth() +
+  scale_color_brewer(palette = "Dark2") +
+  xlab("Visual Total Length") +
+  ylab("Total Length") +
+  labs(title = "2020s Visual Estimate Validation") +
+  theme(plot.title = element_text(hjust = 0.5))
+
+#### Stats ----
+
+Lm_Combined_Lengths_2020s <- lm(TL_Inches ~ Visual_TL, data = Combined_Lengths_2020s)
+summary(Lm_Combined_Lengths_2020s)$r.squared ## 0.435 ##
+
+cor(Combined_Lengths_2020s$Visual_TL, Combined_Lengths_2020s$TL_Inches, method = "spearman")
+## 0.631 Strong ##
+
+cor.test(formula = ~ Visual_TL + TL_Inches, data = Combined_Lengths_2020s)
+## 0.660 P < 0.001 *** ##
+
+## VISUAL TL ----
+
+### Charleston ----
+
+Charles_Visual <- All_Visual %>%
+  filter(Lake == "Charleston")
+
+Charles_Visual_Grouped <- Charles_Visual %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Charles_TL_Sig_SMB <- data.frame(Lake = "Charleston", Visual_TL = 19, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 Species = factor("SMB", levels = c("LMB", "SMB")))
+
+Charles_Vis_TL <- ggplot(Charles_Visual, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Charleston") +
+  ylab("Visual TL") +
+  scale_fill_manual(values = c("#bfbfbf", "#636363")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  geom_text(data = Charles_TL_Sig_SMB, label = "*", size = 17, aes(x = "2020s", y = 19)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+##### LMB ----
+
+LMB_Charles_Visual <- Charles_Visual %>%
+  filter(Species == "LMB")
+
+Anova_LMB_Charles_Visual <- aov(Visual_TL ~ Years, data = LMB_Charles_Visual)
+summary(Anova_LMB_Charles_Visual)
+anova(Anova_LMB_Charles_Visual)
+Anova(Anova_LMB_Charles_Visual) ## No Significance P = 0.699 ##
+TukeyHSD(Anova_LMB_Charles_Visual)
+
+##### SMB ----
+
+SMB_Charles_Visual <- Charles_Visual %>%
+  filter(Species == "SMB")
+
+Anova_SMB_Charles_Visual <- aov(Visual_TL ~ Years, data = SMB_Charles_Visual)
+summary(Anova_SMB_Charles_Visual)
+anova(Anova_SMB_Charles_Visual)
+Anova(Anova_SMB_Charles_Visual) ## P < 0.001 *** ##
+TukeyHSD(Anova_SMB_Charles_Visual)
+
+### Opinicon ----
+
+Opin_Visual <- All_Visual %>%
+  filter(Lake == "Opinicon")
+
+Opin_Visual_Grouped <- Opin_Visual %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Opin_Vis_TL <- ggplot(Opin_Visual, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Opinicon") +
+  ylab("Visual TL") +
+  scale_fill_manual(values = c("#bfbfbf", "#636363")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.text.x = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+##### LMB ----
+
+LMB_Opin_Visual <- Opin_Visual %>%
+  filter(Species == "LMB")
+
+Anova_LMB_Opin_Visual <- aov(Visual_TL ~ Years, data = LMB_Opin_Visual)
+summary(Anova_LMB_Opin_Visual)
+anova(Anova_LMB_Opin_Visual)
+Anova(Anova_LMB_Opin_Visual) ## No Significance P = 0.865 ##
+TukeyHSD(Anova_LMB_Opin_Visual)
+
+##### SMB ----
+
+SMB_Opin_Visual <- Opin_Visual %>%
+  filter(Species == "SMB")
+
+Anova_SMB_Opin_Visual <- aov(Visual_TL ~ Years, data = SMB_Opin_Visual)
+summary(Anova_SMB_Opin_Visual)
+anova(Anova_SMB_Opin_Visual)
+Anova(Anova_SMB_Opin_Visual) ## No Significance P = 0.1622 ##
+TukeyHSD(Anova_SMB_Opin_Visual)
+
+### Long ----
+
+Long_Visual <- All_Visual %>%
+  filter(Lake == "Long")
+
+Long_Visual_Grouped <- Long_Visual %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Long_Vis_TL <- ggplot(Long_Visual, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Long") +
+  ylab("Visual TL") +
+  scale_fill_manual(values = c("#bfbfbf", "#636363")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        legend.position = "none",
+        axis.text.x = element_blank(),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+Anova_Long_Visual <- aov(Visual_TL ~ Years, data = Long_Visual)
+summary(Anova_Long_Visual)
+anova(Anova_Long_Visual)
+Anova(Anova_Long_Visual) ## No Significance P = 0.03096 ##
+TukeyHSD(Anova_Long_Visual)
+
+### Millers ----
+
+Millers_Visual <- All_Visual %>%
+  filter(Lake == "Millers")
+
+Millers_Visual_Grouped <- Millers_Visual %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Millers_Vis_TL <- ggplot(Millers_Visual, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Millers") +
+  ylab("Visual TL") +
+  scale_fill_manual(values = c("#bfbfbf", "#636363")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  facet_wrap(~ Species)
+
+#### Stats ----
+
+Anova_Millers_Visual <- aov(Visual_TL ~ Years, data = Millers_Visual)
+summary(Anova_Millers_Visual)
+anova(Anova_Millers_Visual)
+Anova(Anova_Millers_Visual) ## No Significance P = 0.059 ##
+TukeyHSD(Anova_Millers_Visual)
+
+## Cowplot ----
+
+plot_grid(Charles_Vis_TL, Opin_Vis_TL, Long_Vis_TL, Millers_Vis_TL)
+
+## ACTUAL TL ----
+
+
+
+## Dave's TLs ----
+
+### VISUAL ----
+
+#### Prep ----
+
+Daves_90s_Charles_Opin_Data <- Data_90s %>%
+  filter(Lake %in% c("Charleston", "Opinicon")) %>%
+  filter(Totals > 1399)
+
+Control_Data_90s <- Data_90s %>%
+  filter(Lake %in% c("Long", "Millers")) %>%
+  filter(Visual_TL > 0)
+
+Visual_TL_Data_90s <- rbind(Daves_90s_Charles_Opin_Data, Control_Data_90s)
+
+Visual_TL_2023 <- Data_2023 %>%
+  filter(Visual_TL > 0) %>%
+  filter(Site %in% c("Bridge End North", "Bridge End South", "Falls End North",
+                     "Falls End South", "Huckleberry Island", "Hoffman Island",
+                     "Hughson Island", "Sheep Island", "NE Fisher", "NW Fisher",
+                     "SE Fisher", "SW Fisher", "To Boat", "To Dock: Far",
+                     "To Dock: Near", "Pond"))
+
+Visual_TL_2024 <- Data_2024 %>%
+  filter(Visual_TL > 0) %>%
+  filter(Site %in% c("Bridge End North", "Bridge End South", "Falls End North",
+                     "Falls End South", "Huckleberry Island", "Hoffman Island",
+                     "Hughson Island", "Sheep Island", "NE Fisher", "NW Fisher",
+                     "SE Fisher", "SW Fisher", "To Boat", "To Dock: Far",
+                     "To Dock: Near", "Pond"))
+
+Visual_TL_Data_20s <- rbind(Visual_TL_2023, Visual_TL_2024)
+
+Daves_TL_Data <- rbind(Visual_TL_Data_90s, Visual_TL_Data_20s) %>%
+  mutate(Years = case_when(Year == "1991" ~ "90s",
+                           Year == "1992" ~ "90s",
+                           Year == "1993" ~ "90s",
+                           Year == "1994" ~ "90s",
+                           Year == "1995" ~ "90s",
+                           Year == "1996" ~ "90s",
+                           Year == "1997" ~ "90s",
+                           Year == "1998" ~ "90s",
+                           Year == "1999" ~ "90s",
+                           Year == "2023" ~ "2020s",
+                           Year == "2024" ~ "2020s")) %>%
+  mutate(Years = fct_relevel(Years, c("90s", "2020s")))
+
+
+#### Charleston ----
+
+Daves_TL_Data_Charles <- Daves_TL_Data %>%
+  filter(Lake == "Charleston") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+Daves_TL_Data_Charles_Grouped <- Daves_TL_Data_Charles %>%
+  group_by(Year, Lake, Site, Species_2) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Daves_Charles_TL_Sig_LMB <- data.frame(Lake = "Charleston", Density = 0.2, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+
+Daves_Charles_TL_Density_Plot <- ggplot(Daves_TL_Data_Charles, mapping = aes(x = Visual_TL, color = Years)) +
+  geom_density(alpha = 0.5, position = "identity") +
+  labs(title = "A") +
+  ylab("Density") +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  ylim(0, 0.3) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  facet_wrap(~ Species_2) +
+  geom_text(data = Daves_Charles_TL_Sig_LMB, label = "*", size = 22, aes(x = 12, y = 0.22), show.legend = FALSE) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+Daves_Charles_TL_Box_Plot <- ggplot(Daves_TL_Data_Charles, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  ylab("Visual TL (In)") +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(10, 20, by = 2)) +
+  theme(plot.title = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 18),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        strip.background = element_blank(),
+        strip.text.x = element_blank()) +
+  facet_wrap(~ Species_2)
+
+
+Charles_TL_Plot <- ggarrange(Daves_Charles_TL_Density_Plot, Daves_Charles_TL_Box_Plot, heights = 2:1)
+
+
+##### Stats ----
+
+###### LMB ----
+
+LMB_Daves_TL_Data_Charles <- Daves_TL_Data_Charles %>%
+  filter(Species == "LMB")
+
+Anova_LMB_Dave_Charles_Visual <- aov(Visual_TL ~ Years, data = LMB_Daves_TL_Data_Charles)
+summary(Anova_LMB_Dave_Charles_Visual)
+anova(Anova_LMB_Dave_Charles_Visual)
+Anova(Anova_LMB_Dave_Charles_Visual) ## P < 0.001 *** ##
+TukeyHSD(Anova_LMB_Dave_Charles_Visual)
+
+###### SMB ----
+
+SMB_Daves_TL_Data_Charles <- Daves_TL_Data_Charles %>%
+  filter(Species == "SMB")
+
+Anova_SMB_Dave_Charles_Visual <- aov(Visual_TL ~ Years, data = SMB_Daves_TL_Data_Charles)
+summary(Anova_SMB_Dave_Charles_Visual)
+anova(Anova_SMB_Dave_Charles_Visual)
+Anova(Anova_SMB_Dave_Charles_Visual) ## No Significance P = 0.6214 ##
+TukeyHSD(Anova_SMB_Dave_Charles_Visual)
+
+
+#### Opinicon ----
+
+Daves_TL_Data_Opin <- Daves_TL_Data %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+Daves_TL_Data_Opin_Grouped <- Daves_TL_Data_Opin %>%
+  group_by(Year, Lake, Site, Species_2) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Daves_Opin_TL_Sig_LMB <- data.frame(Lake = "Opinicon", Density = 0.22, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+
+Daves_Opin_TL_Density_Plot <- ggplot(Daves_TL_Data_Opin, mapping = aes(x = Visual_TL, color = Years)) +
+  geom_density(alpha = 0.5, position = "identity") +
+  labs(title = "B") +
+  ylab("Density") +
+  scale_color_manual(values = c("#bfbfbf", "#000000"), labels = c("90s" = "1990s")) +
+  ylim(0, 0.3) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  facet_wrap(~ Species_2) +
+  geom_text(data = Daves_Opin_TL_Sig_LMB, label = "*", size = 22, aes(x = 12, y = 0.22), show.legend = FALSE) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+Daves_Opin_TL_Box_Plot <- ggplot(Daves_TL_Data_Opin, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  ylab("Visual TL (In)") +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(10, 20, by = 2)) +
+  theme(plot.title = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 18),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        strip.background = element_blank(),
+        strip.text.x = element_blank()) +
+  facet_wrap(~ Species_2)
+
+
+Opin_TL_Plot <- ggarrange(Daves_Opin_TL_Density_Plot, Daves_Opin_TL_Box_Plot, heights = 2:1)
+
+
+##### Stats ----
+
+###### LMB ----
+
+LMB_Daves_TL_Data_Opin <- Daves_TL_Data_Opin %>%
+  filter(Species == "LMB")
+
+Anova_LMB_Dave_Opin_Visual <- aov(Visual_TL ~ Years, data = LMB_Daves_TL_Data_Opin)
+summary(Anova_LMB_Dave_Opin_Visual)
+anova(Anova_LMB_Dave_Opin_Visual)
+Anova(Anova_LMB_Dave_Opin_Visual) ## P = 0.001425 ** ##
+TukeyHSD(Anova_LMB_Dave_Opin_Visual)
+
+###### SMB ----
+
+SMB_Daves_TL_Data_Opin <- Daves_TL_Data_Opin %>%
+  filter(Species == "SMB")
+
+Anova_SMB_Dave_Opin_Visual <- aov(Visual_TL ~ Years, data = SMB_Daves_TL_Data_Opin)
+summary(Anova_SMB_Dave_Opin_Visual)
+anova(Anova_SMB_Dave_Opin_Visual)
+Anova(Anova_SMB_Dave_Opin_Visual) ## No Significance P = 0.1118 ##
+TukeyHSD(Anova_SMB_Dave_Opin_Visual)
+
+
+#### Long ----
+
+Daves_TL_Data_Long <- Daves_TL_Data %>%
+  filter(Lake == "Long") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+Daves_TL_Data_Long_Grouped <- Daves_TL_Data_Long %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+
+Daves_Long_TL_Density_Plot <- ggplot(Daves_TL_Data_Long, mapping = aes(x = Visual_TL, color = Years)) +
+  geom_density(alpha = 0.5, position = "identity") +
+  labs(title = "C") +
+  ylab("Density") +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  ylim(0, 0.3) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        panel.background = element_blank(),
+        legend.position = "none",
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+Daves_Long_TL_Box_Plot <- ggplot(Daves_TL_Data_Long, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  ylab("Visual TL (In)") +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(10, 20, by = 2)) +
+  theme(plot.title = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 18),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        strip.background = element_blank(),
+        strip.text.x = element_blank()) +
+  facet_wrap(~ Species_2)
+
+
+Long_TL_Plot <- ggarrange(Daves_Long_TL_Density_Plot, Daves_Long_TL_Box_Plot, heights = 2:1)
+
+
+##### Stats ----
+
+Anova_Dave_Long_Visual <- aov(Visual_TL ~ Years, data = Daves_TL_Data_Long)
+summary(Anova_Dave_Long_Visual)
+anova(Anova_Dave_Long_Visual)
+Anova(Anova_Dave_Long_Visual) ## No Significance P = 0.05175 ##
+TukeyHSD(Anova_Dave_Long_Visual)
+
+#### Millers ----
+
+Daves_TL_Data_Millers <- Daves_TL_Data %>%
+  filter(Lake == "Millers") %>%
+  filter(Species == "SMB") %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+Daves_TL_Data_Millers_Grouped <- Daves_TL_Data_Millers %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("Visual_TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+
+Daves_Millers_TL_Density_Plot <- ggplot(Daves_TL_Data_Millers, mapping = aes(x = Visual_TL, color = Years)) +
+  geom_density(alpha = 0.5, position = "identity") +
+  labs(title = "D") +
+  ylab("Density") +
+  scale_color_manual(values = c("#bfbfbf", "#000000"),  labels = c("90s" = "1990s")) +
+  ylim(0, 0.3) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+Daves_Millers_TL_Box_Plot <- ggplot(Daves_TL_Data_Millers, mapping = aes(x = Years, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  ylab("Visual TL (In)") +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(10, 20, by = 2)) +
+  theme(plot.title = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 18),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        strip.background = element_blank(),
+        strip.text.x = element_blank()) +
+  facet_wrap(~ Species_2)
+
+
+Millers_TL_Plot <- ggarrange(Daves_Millers_TL_Density_Plot, Daves_Millers_TL_Box_Plot, heights = 2:1)
+
+
+##### Stats ----
+
+Anova_Dave_Millers_Visual <- aov(Visual_TL ~ Years, data = Daves_TL_Data_Millers)
+summary(Anova_Dave_Millers_Visual)
+anova(Anova_Dave_Millers_Visual)
+Anova(Anova_Dave_Millers_Visual) ## No Significance P = 0.06613 ##
+TukeyHSD(Anova_Dave_Millers_Visual)
+
+### Cowplot ----
+
+plot_grid(Charles_TL_Plot, Opin_TL_Plot, Long_TL_Plot,
+          Millers_TL_Plot)
+
+### ACTUAL ----
+
+#### Prep ----
+
+Charles_Actual_TL <- All_TL %>%
+  filter(Lake == "Charleston") %>%
+  filter(Site %in% c("Fisher", "Fisher Island", "NE Fisher", "NW Fisher",
+                     "SE Fisher", "SW Fisher"))
+
+Opin_Actual_TL <- All_TL %>%
+  filter(Lake == "Opinicon") %>%
+  filter(ES > 0)
+
+Millers_Actual_TL <- All_TL %>%
+  filter(Lake == "Millers") %>%
+  filter(Species == "SMB") %>%
+  filter(ES > 0)
+
+Long_Actual_TL <- All_TL %>%
+  filter(Lake == "Long") %>%
+  filter(ES > 0)
+
+All_Actual_TL <- rbind(Charles_Actual_TL, Opin_Actual_TL, 
+                       Millers_Actual_TL, Long_Actual_TL)
+
+#### Charleston ----
+
+Charles_TL_Grouped <- Charles_Actual_TL %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Charles_Actual_TL_Sig_SMB <- data.frame(Lake = "Charleston", TL = 475, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       Species = factor("SMB", levels = c("LMB", "SMB")))
+
+Charles_Actual_TL_Plot <- ggplot(Charles_Actual_TL, mapping = aes(x = Years, y = TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Charleston") +
+  ylab("TL") +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  geom_text(data = Charles_Actual_TL_Sig_SMB, label = "*", size = 17, aes(x = "90s", y = 475)) +
+  facet_wrap(~ Species)
+
+
+##### Stats ----
+
+###### LMB ----
+
+LMB_Charles_Actual_TL <- Charles_Actual_TL %>%
+  filter(Species == "LMB")
+
+Anova_LMB_Charles_Actual_TL <- aov(TL ~ Years, data = LMB_Charles_Actual_TL)
+summary(Anova_LMB_Charles_Actual_TL)
+anova(Anova_LMB_Charles_Actual_TL)
+Anova(Anova_LMB_Charles_Actual_TL) ## No significance P = 0.8031 ##
+TukeyHSD(Anova_LMB_Charles_Actual_TL)
+
+###### SMB ----
+
+SMB_Charles_Actual_TL <- Charles_Actual_TL %>%
+  filter(Species == "SMB")
+
+Anova_SMB_Charles_Actual_TL <- aov(TL ~ Years, data = SMB_Charles_Actual_TL)
+summary(Anova_SMB_Charles_Actual_TL)
+anova(Anova_SMB_Charles_Actual_TL)
+Anova(Anova_SMB_Charles_Actual_TL) ## No significance P = 0.5784 ##
+TukeyHSD(Anova_SMB_Charles_Actual_TL)
+
+#### Opinicon ----
+
+Opin_TL_Grouped <- Opin_Actual_TL %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Opin_Actual_TL_Sig_SMB <- data.frame(Lake = "Opinicon", TL = 475, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                        Species = factor("SMB", levels = c("LMB", "SMB")))
+
+Opin_Actual_TL_Plot <- ggplot(Opin_Actual_TL, mapping = aes(x = Years, y = TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Opinicon") +
+  ylab("TL") +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.text.x = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  geom_text(data = Opin_Actual_TL_Sig_SMB, label = "*", size = 17, aes(x = "90s", y = 475)) +
+  facet_wrap(~ Species)
+
+##### Stats ----
+
+###### LMB ----
+
+LMB_Opin_Actual_TL <- Opin_Actual_TL %>%
+  filter(Species == "LMB")
+
+Anova_LMB_Opin_Actual_TL <- aov(TL ~ Years, data = LMB_Opin_Actual_TL)
+summary(Anova_LMB_Opin_Actual_TL)
+anova(Anova_LMB_Opin_Actual_TL)
+Anova(Anova_LMB_Opin_Actual_TL) ## No significance P = 0.8679 ##
+TukeyHSD(Anova_LMB_Opin_Actual_TL)
+
+###### SMB ----
+
+SMB_Opin_Actual_TL <- Opin_Actual_TL %>%
+  filter(Species == "SMB")
+
+Anova_SMB_Opin_Actual_TL <- aov(TL ~ Years, data = SMB_Opin_Actual_TL)
+summary(Anova_SMB_Opin_Actual_TL)
+anova(Anova_SMB_Opin_Actual_TL)
+Anova(Anova_SMB_Opin_Actual_TL) ## P < 0.001 *** ##
+TukeyHSD(Anova_SMB_Opin_Actual_TL)
+
+#### Long ----
+
+Long_TL_Grouped <- Long_Actual_TL %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Long_Actual_TL_Plot <- ggplot(Long_Actual_TL, mapping = aes(x = Years, y = TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Long") +
+  ylab("TL") +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        legend.position = "none",
+        axis.text.x = element_blank(),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  facet_wrap(~ Species)
+
+##### Stats ----
+
+Anova_Long_Actual_TL <- aov(TL ~ Years, data = Long_Actual_TL)
+summary(Anova_Long_Actual_TL)
+anova(Anova_Long_Actual_TL)
+Anova(Anova_Long_Actual_TL) ## No significance P = 0.9343 ##
+TukeyHSD(Anova_Long_Actual_TL)
+
+#### Millers -----
+
+Millers_TL_Grouped <- Millers_Actual_TL %>%
+  group_by(Years, Lake, Species) %>%
+  dplyr::select(c("TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Millers_Actual_TL_Plot <- ggplot(Millers_Actual_TL, mapping = aes(x = Years, y = TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 3, color="white",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Millers") +
+  ylab("TL") +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.title = element_text(size=22),
+        legend.text = element_text(size = 22)) +
+  facet_wrap(~ Species)
+
+##### Stats ----
+
+Anova_Millers_Actual_TL <- aov(TL ~ Years, data = Millers_Actual_TL)
+summary(Anova_Millers_Actual_TL)
+anova(Anova_Millers_Actual_TL)
+Anova(Anova_Millers_Actual_TL) ## No significance P = 0.7164 ##
+TukeyHSD(Anova_Millers_Actual_TL)
+
+### Cowplot ----
+
+plot_grid(Charles_Actual_TL_Plot, Opin_Actual_TL_Plot, 
+          Long_Actual_TL_Plot, Millers_Actual_TL_Plot)
+
+# AGE ----
+
+## Prep ----
+
+## USE IF COMPARING AGAINST 90s SCALE SAMPLES ##
+
+All_Age <- Filtered_Scale_Samples %>%
+  filter(agecap > 0) %>%
+  filter(species %in% c("SMB", "LMB")) %>%
+  filter(Lake %in% c("Charleston", "Opinicon", "Long", "Millers")) %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers")))
+
+## USE IF COMPARING AGAINST 90s TRACINGS ##
+
+All_Age <- Age_Data %>%
+  filter(agecap > 0) %>%
+  filter(species %in% c("LMB", "SMB")) %>%
+  mutate(species = fct_relevel(species, c("LMB", "SMB"))) %>%
+  filter(Lake %in% c("Charleston", "Opinicon", "Long", "Millers")) %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers")))
+
+## Charleston ----
+
+Charles_Age <- All_Age %>%
+  filter(Lake == "Charleston") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Charles_Age_Grouped <- Charles_Age %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("agecap")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Charles_Age_Sig_LMB <- data.frame(Lake = "Charleston", Density = 0.25, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_Age_Sig_SMB <- data.frame(Lake = "Charleston", Density = 0.25, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                  Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_Age_Density_Plot <- ggplot(Charles_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "A") +
+  ylab("Density") +
+  ylim(0, 0.7) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  geom_text(data = Charles_Age_Sig_SMB, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+Charles_Age_Box_Plot <- ggplot(Charles_Age, mapping = aes(x = Years, y = agecap, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 18),
+        strip.background = element_blank(),
+        strip.text.x = element_blank()) +
+  facet_wrap(~ Species_2)
+
+Charles_Age_Plot <- ggarrange(Charles_Age_Density_Plot, Charles_Age_Box_Plot, heights = 2:1)
+  
+
+### Stats ----
+
+#### LMB ----
+
+## Kolmogorov Smirnov Test ##
+
+Charles_Age_90s_LMB <- Charles_Age %>%
+  filter(Years == "90s") %>%
+  filter(species == "LMB")
+
+Charles_Age_2020s_LMB <- Charles_Age %>%
+  filter(Years == "2020s") %>%
+  filter(species == "LMB")
+
+Charles_KS_LMB <- ks.boot(Charles_Age_90s_LMB$agecap, Charles_Age_2020s_LMB$agecap, nboots = 5000)
+summary(Charles_KS_LMB) # 0.0096
+
+## Skewness and Kurtosis ##
+
+Charles_Skurt_90s_LMB <- Charles_Age_90s_LMB$agecap
+skewness(Charles_Skurt_90s_LMB) #0.4
+kurtosis(Charles_Skurt_90s_LMB) #2.4
+
+Charles_Skurt_2020s_LMB <- Charles_Age_2020s_LMB$agecap
+skewness(Charles_Skurt_2020s_LMB) #0.5
+kurtosis(Charles_Skurt_2020s_LMB) #2.1
+
+#### SMB ----
+
+## Kolmogorov Smirnov Test ##
+
+Charles_Age_90s_SMB <- Charles_Age %>%
+  filter(Years == "90s") %>%
+  filter(species == "SMB")
+
+Charles_Age_2020s_SMB <- Charles_Age %>%
+  filter(Years == "2020s") %>%
+  filter(species == "SMB")
+
+Charles_KS_SMB <- ks.boot(Charles_Age_90s_SMB$agecap, Charles_Age_2020s_SMB$agecap, nboots = 5000)
+summary(Charles_KS_SMB) # <0.001
+
+## Skewness and Kurtosis ##
+
+Charles_Skurt_90s_SMB <- Charles_Age_90s_SMB$agecap
+skewness(Charles_Skurt_90s_SMB) #0.5
+kurtosis(Charles_Skurt_90s_SMB) #2.2
+
+Charles_Skurt_2020s_SMB <- Charles_Age_2020s_SMB$agecap
+skewness(Charles_Skurt_2020s_SMB) #0.7
+kurtosis(Charles_Skurt_2020s_SMB) #3.2
+
+
+## Opinicon ----
+
+Opin_Age <- All_Age %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Opin_Age_Grouped <- Opin_Age %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("agecap")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Opin_Age_Sig_SMB <- data.frame(Lake = "Opinicon", Density = 0.25, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                  Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Age_Density_Plot <- ggplot(Opin_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "B") +
+  ylim(0, 0.7) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000"), labels = c("90s" = "1990s")) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  geom_text(data = Opin_Age_Sig_SMB, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+  
+Opin_Age_Box_Plot <- ggplot(Opin_Age, mapping = aes(x = Years, y = agecap, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 18),
+        strip.background = element_blank(),
+        strip.text.x = element_blank()) +
+  facet_wrap(~ Species_2)
+
+Opin_Age_Plot <- ggarrange(Opin_Age_Density_Plot, Opin_Age_Box_Plot, heights = 2:1)
+
+### Stats ----
+
+#### LMB ----
+
+Opin_Age_90s_LMB <- Opin_Age %>%
+  filter(Years == "90s") %>%
+  filter(species == "LMB")
+
+Opin_Age_2020s_LMB <- Opin_Age %>%
+  filter(Years == "2020s") %>%
+  filter(species == "LMB")
+
+Opin_KS_LMB <- ks.boot(Opin_Age_90s_LMB$agecap, Opin_Age_2020s_LMB$agecap, nboots = 5000)
+summary(Opin_KS_LMB) # 0.042
+
+## Skewness and Kurtosis ##
+
+Opin_Skurt_90s_LMB <- Opin_Age_90s_LMB$agecap
+skewness(Opin_Skurt_90s_LMB) #0.9
+kurtosis(Opin_Skurt_90s_LMB) #3.5
+
+Opin_Skurt_2020s_LMB <- Opin_Age_2020s_LMB$agecap
+skewness(Opin_Skurt_2020s_LMB) #0.4
+kurtosis(Opin_Skurt_2020s_LMB) #2.6
+
+#### SMB ----
+
+Opin_Age_90s_SMB <- Opin_Age %>%
+  filter(Years == "90s") %>%
+  filter(species == "SMB")
+
+Opin_Age_2020s_SMB <- Opin_Age %>%
+  filter(Years == "2020s") %>%
+  filter(species == "SMB")
+
+Opin_KS_SMB <- ks.boot(Opin_Age_90s_SMB$agecap, Opin_Age_2020s_SMB$agecap, nboots = 5000)
+summary(Opin_KS_SMB) # < 0.001
+
+## Skewness and Kurtosis ##
+
+Opin_Skurt_90s_SMB <- Opin_Age_90s_SMB$agecap
+skewness(Opin_Skurt_90s_SMB) #1.2
+kurtosis(Opin_Skurt_90s_SMB) #6.7
+
+Opin_Skurt_2020s_SMB <- Opin_Age_2020s_SMB$agecap
+skewness(Opin_Skurt_2020s_SMB) #0.3
+kurtosis(Opin_Skurt_2020s_SMB) #3.0
+
+## Long ----
+
+Long_Age <- All_Age %>%
+  filter(Lake == "Long") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Long_Age_Grouped <- Long_Age %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("agecap")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Long_Age_Sig <- data.frame(Lake = "Long", Density = 0.35, Years = c("90s", "2020s"), lab = "*", color = "black",
+                              Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass")))
+
+Long_Age_Density_Plot <- ggplot(Long_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "C") +
+  ylab("Density") +
+  ylim(0, 0.7) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        legend.position = "none",
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank()) +
+  geom_text(data = Long_Age_Sig, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+Long_Age_Box_Plot <- ggplot(Long_Age, mapping = aes(x = Years, y = agecap, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(0, 13, by = 1)) +
+  ylab("Age") +
+  theme(panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 18))
+
+Long_Age_Plot <- ggarrange(Long_Age_Density_Plot, Long_Age_Box_Plot, heights = 2:1)
+
+### Stats ----
+
+Long_Age_90s <- Long_Age %>%
+  filter(Years == "90s")
+
+Long_Age_2020s <- Long_Age %>%
+  filter(Years == "2020s")
+
+Long_KS <- ks.boot(Long_Age_90s$agecap, Long_Age_2020s$agecap, nboots = 5000)
+summary(Long_KS) # <0.001
+
+## Skewness and Kurtosis ##
+
+Long_Skurt_90s <- Long_Age_90s$agecap
+skewness(Long_Skurt_90s)
+kurtosis(Long_Skurt_90s)
+
+Long_Skurt_2020s <- Long_Age_2020s$agecap
+skewness(Long_Skurt_2020s)
+kurtosis(Long_Skurt_2020s)
+
+## Millers ----
+
+Millers_Age <- All_Age %>%
+  filter(Lake == "Millers") %>%
+  filter(species == "SMB") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Millers_Age_Grouped <- Millers_Age %>%
+  group_by(Years, Lake, Species_2) %>%
+  dplyr::select(c("agecap")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Millers_Age_Sig <- data.frame(Lake = "Millers", Density = 0.35, Years = c("90s", "2020s"), lab = "*", color = "black",
+                           Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+Millers_Age_Density_Plot <- ggplot(Millers_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "D") +
+  ylim(0, 0.7) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000"), labels = c("90s" = "1990s")) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  geom_text(data = Millers_Age_Sig, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+Millers_Age_Box_Plot <- ggplot(Millers_Age, mapping = aes(x = Years, y = agecap, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", shape = 5, size = 5, color = "white", stroke = 2.5,
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  coord_flip() +
+  scale_fill_manual(values = c("#bfbfbf", "#666666")) +
+  scale_y_continuous(breaks = seq(0, 13, by = 1)) +
+  ylab("Age") +
+  theme(panel.background = element_blank(),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 18))
+
+Millers_Age_Plot <- ggarrange(Millers_Age_Density_Plot, Millers_Age_Box_Plot, heights = 2:1)
+
+### Stats ----
+
+Millers_Age_90s <- Millers_Age %>%
+  filter(Years == "90s")
+
+Millers_Age_2020s <- Millers_Age %>%
+  filter(Years == "2020s")
+
+Millers_KS <- ks.boot(Millers_Age_90s$agecap, Millers_Age_2020s$agecap, nboots = 5000)
+summary(Millers_KS) # < 0.001
+
+## Skewness and Kurtosis ##
+
+Millers_Skurt_90s <- Millers_Age_90s$agecap
+skewness(Millers_Skurt_90s)
+kurtosis(Millers_Skurt_90s)
+
+Millers_Skurt_2020s <- Millers_Age_2020s$agecap
+skewness(Millers_Skurt_2020s)
+kurtosis(Millers_Skurt_2020s)
+
+## Cowplot ----
+
+plot_grid(Charles_Age_Plot, Opin_Age_Plot, Long_Age_Plot, Millers_Age_Plot)
+
+
+# LENGTH AT AGE ----
+
+## SCALES ----
+
+### Prep ----
+
+Filtered_Scale_Samples <- Combined_Scale_Age %>%
+  filter(Omission == 0)
+
+Filtered_Sample_Summary <- Filtered_Scale_Samples %>%
+  group_by(Years, Lake, species) %>%
+  dplyr::select(c("agecap")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.))))
+
+
+## Add Scale Radial Measurement (RadCap) ##
+
+Combined_Scale_Age_2 <- addRadCap(Filtered_Scale_Samples, in.pre = "anu", in.var = NULL , var.name = "radcap")
+
+
+## Convert Annuli Increments to Radii Increments ##
+
+Scale_Data_Radial <- gConvert(Combined_Scale_Age_2, in.pre = "anu", out.type = "rad")
+
+
+#### Back Calculation ----
+
+##### Method 1 ----
+
+## Dahl-Lea ##
+
+Back_Calc_Length_DL <- backCalc(Scale_Data_Radial, lencap = TL, BCM = "DALE", 
+                                  inFormat = "wide", 
+                                  outFormat = "long", a = NULL, digits = 0)
+
+## Fraser-Lee ##
+
+aStandard("Largemouth Bass")
+aStandard("Smallmouth Bass")
+StdIntLit
+
+###### LMB ----
+
+LMB_Scale_Data_Radial <- Scale_Data_Radial %>%
+  filter(species == "LMB")
+
+LMB_Back_Calc_Length_FL <- backCalc(LMB_Scale_Data_Radial, lencap = TL, BCM = "FRALE", 
+                                  inFormat = "wide", 
+                                  outFormat = "long", a = 20, digits = 0)
+ 
+LMB_Back_Calc_Summary <- LMB_Back_Calc_Length_FL %>%
+  group_by(Years, Lake, species, ann) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE)))
+
+###### SMB ----
+
+SMB_Scale_Data_Radial <- Scale_Data_Radial %>%
+  filter(species == "SMB")
+
+SMB_Back_Calc_Length_FL <- backCalc(SMB_Scale_Data_Radial, lencap = TL, BCM = "FRALE", 
+                                    inFormat = "wide", 
+                                    outFormat = "long", a = 35, digits = 0)
+
+SMB_Back_Calc_Summary <- SMB_Back_Calc_Length_FL %>%
+  group_by(Years, Lake, species, ann) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE)))
+
+##### Method 2 ----
+
+## Converting from Wide to Long ##
+
+Scale_Data_Long <- Scale_Data_Radial %>%
+  pivot_longer(cols = rad1:rad10, names_to = "agei", values_to = "radi") %>%
+  arrange(id, agei)
+
+Scale_Data_Long_2 <- Scale_Data_Long %>% 
+  mutate(agei = as.numeric(str_sub(agei, start = 4))) %>%
+  filter(!is.na(radi)) %>%
+  filter(agei <= agecap)
+
+## Scale Length Relationships ##
+
+lm.sl <- lm(radcap ~ TL, data = Scale_Data_Radial)
+( a <- coef(lm.sl)[[1]] ) ## -0.2015334 ##
+( b <- coef(lm.sl)[[2]] ) ## 0.01364885 ##
+
+lm.ls <- lm(TL ~ radcap, data = Scale_Data_Radial)
+( c <- coef(lm.ls)[[1]] ) ## 128.5772 ##
+( d <- coef(lm.ls)[[2]] ) ## 46.897 ##
+
+## Computing Back Calculations ##
+
+Back_Calculated_Lengths <- Scale_Data_Long_2 %>%
+  mutate(DL.len = (radi / radcap) * TL,
+         FL.len = (radi / radcap) * (TL - c) + c,
+         SPH.len = (-a/b) + (TL + a / b) * (radi / radcap),
+         BPH.len = TL * (c + d * radi) / (c + d * radcap))
+
+Back_Calc_Summary <- Back_Calculated_Lengths %>%
+  group_by(Years, Lake, species, agei) %>%
+  dplyr::select(c("FL.len")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE)))
+
+
+### Charleston ----
+
+Charles_Back_Calc <- SMB_Back_Calc_Length_FL %>%
+  filter(Lake == "Charleston") %>%
+  filter(species == "SMB")
+
+Charles_Back_Calc_Summary <- Charles_Back_Calc %>%
+  group_by(Years, ann, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Charles_Back_Calc_Sig <- data.frame(Lake = "Charleston", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                              species = factor("SMB", levels = c("SMB")))
+
+Charles_Maturation_90s <- data.frame(Lake = "Charleston", bclen = 280, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       species = factor("SMB", levels = c("SMB")))
+
+Charles_Maturation_2020s <- data.frame(Lake = "Charleston", bclen = 200, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       species = factor("SMB", levels = c("SMB")))
+
+Charles_Back_Calc_Plot <- ggplot(Charles_Back_Calc, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  labs(title = "Charleston") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 500, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 22),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  geom_text(data = Charles_Back_Calc_Sig, label = "*", size = 22, aes(x = 2, y = 450)) +
+  geom_text(data = Charles_Maturation_90s, label = "*", size = 22, aes(x = 4, y = 280), color = "red") +
+  geom_text(data = Charles_Maturation_2020s, label = "*", size = 22, aes(x = 3.667, y = 200), color = "red") +
+  scale_x_continuous(breaks = seq(0, 10, by = 1)) +
+  facet_wrap(~ species)
+
+#### Stats ----
+
+Charles_Back_Calc_90s <- Charles_Back_Calc %>%
+  filter(Years == "90s")
+
+Charles_Back_Calc_2020s <- Charles_Back_Calc %>%
+  filter(Years == "2020s")
+
+Charles_lm_90s <- lm(bclen ~ ann, data = Charles_Back_Calc_90s)
+coef(Charles_lm_90s)[1] ## Intercept - 69.07899 ##
+coef(Charles_lm_90s)[2] ## Slope - 39.61517 ##
+
+davies.test(Charles_lm_90s, ~ ann) ## MATURATION - 4 ##
+
+Charles_lm_2020s <- lm(bclen ~ ann, data = Charles_Back_Calc_2020s)
+coef(Charles_lm_2020s)[1] ## Intercept - 83.4188 ##
+coef(Charles_lm_2020s)[2] ## Slope - 49.5845 ##
+
+davies.test(Charles_lm_2020s, ~ ann) ## MATURATION - 3.6667 ##
+
+Charles_lm <- lm(bclen ~ ann + Years, data = Charles_Back_Calc)
+anova(Charles_lm) ## P < 0.001 *** ##
+summary(Charles_lm)
+
+### Opinicon ----
+
+#### SMB ----
+
+Opin_Back_Calc_SMB <- SMB_Back_Calc_Length_FL %>%
+  filter(Lake == "Opinicon")
+
+Opin_Back_Calc_SMB_Summary <- Opin_Back_Calc_SMB %>%
+  group_by(Years, ann, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Opin_Back_Calc_SMB_Sig <- data.frame(Lake = "Opinicon", bclen = 450, Years = c("90s", "2020s"), lab = "*",
+                                    species = factor("SMB", levels = c("SMB")))
+
+Opin_Maturation_SMB_90s <- data.frame(Lake = "Opinicon", bclen = 235, Years = c("90s", "2020s"), lab = "*",
+                                        species = factor("SMB", levels = c("SMB")))
+
+Opin_Maturation_SMB_2020s <- data.frame(Lake = "Opinicon", bclen = 300, Years = c("90s", "2020s"), lab = "*",
+                                        species = factor("SMB", levels = c("SMB")))
+
+
+SMB_Opin_Back_Calc_Plot <- ggplot(Opin_Back_Calc_SMB, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  labs(title = "Opinicon") +
+  xlab("Age") +
+  ylab("Back Calculated Length") +
+  scale_y_continuous(breaks = seq(0, 500, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  geom_text(data = Opin_Back_Calc_SMB_Sig, label = "*", size = 22, aes(x = 2, y = 450)) +
+  geom_text(data = Opin_Maturation_SMB_90s, label = "*", size = 22, aes(x = 4.1111, y = 235), color = "red") +
+  geom_text(data = Opin_Maturation_SMB_2020s, label = "*", size = 22, aes(x = 3.6667, y = 300), color = "red") +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 22),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  scale_x_continuous(breaks = seq(0, 10, by = 1)) +
+  facet_wrap(~ species)
+
+###### Stats ----
+
+Opin_Back_Calc_SMB_90s <- Opin_Back_Calc_SMB %>%
+  filter(Years == "90s")
+
+Opin_Back_Calc_SMB_2020s <- Opin_Back_Calc_SMB %>%
+  filter(Years == "2020s")
+
+Opin_lm_SMB_90s <- lm(bclen ~ ann, data = Opin_Back_Calc_SMB_90s)
+coef(Opin_lm_SMB_90s)[1] ## Intercept - 65.75546 ##
+coef(Opin_lm_SMB_90s)[2] ## Slope - 42.94492 ##
+
+davies.test(Opin_lm_SMB_90s, ~ ann) ## MATURATION - 4.1111 ##
+
+Opin_lm_SMB_2020s <- lm(bclen ~ ann, data = Opin_Back_Calc_SMB_2020s)
+coef(Opin_lm_SMB_2020s)[1] ## Intercept - 83.35609 ##
+coef(Opin_lm_SMB_2020s)[2] ## Slope - 58.94669 ##
+
+davies.test(Opin_lm_SMB_2020s, ~ ann) ## MATURATION - 3.6667 ##
+
+Opin_lm_SMB <- lm(bclen ~ ann + Years, data = Opin_Back_Calc_SMB)
+anova(Opin_lm_SMB) ## P < 0.001 *** ##
+summary(Opin_lm_SMB)
+
+#### LMB ----
+
+Opin_Back_Calc_LMB <- LMB_Back_Calc_Length_FL %>%
+  filter(Lake == "Opinicon")
+
+Opin_Back_Calc_LMB_Summary <- Opin_Back_Calc_LMB %>%
+  group_by(Years, ann, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Opin_Back_Calc_LMB_Sig <- data.frame(Lake = "Opinicon", bclen = 450, Years = c("90s", "2020s"), lab = "*",
+                                     species = factor("LMB", levels = c("LMB")))
+
+Opin_Maturation_LMB_90s <- data.frame(Lake = "Opinicon", bclen = 240, Years = c("90s", "2020s"), lab = "*",
+                                      species = factor("LMB", levels = c("LMB")))
+
+Opin_Maturation_LMB_2020s <- data.frame(Lake = "Opinicon", bclen = 260, Years = c("90s", "2020s"), lab = "*",
+                                        species = factor("LMB", levels = c("LMB")))
+
+
+LMB_Opin_Back_Calc_Plot <- ggplot(Opin_Back_Calc_LMB, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  facet_wrap(~ species) +
+  labs(title = "Opinicon") +
+  xlab("Age") +
+  ylab("Back Calculated Length") +
+  scale_y_continuous(breaks = seq(0, 500, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  geom_text(data = Opin_Back_Calc_LMB_Sig, label = "*", size = 22, aes(x = 2, y = 450)) +
+  geom_text(data = Opin_Maturation_LMB_90s, label = "*", size = 22, aes(x = 4.1111, y = 245), color = "red") +
+  geom_text(data = Opin_Maturation_LMB_2020s, label = "*", size = 22, aes(x = 3.3333, y = 265), color = "red") +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        legend.position = "none",
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 22)) +
+  scale_x_continuous(breaks = seq(0, 10, by = 1))
+
+###### Stats ----
+
+Opin_Back_Calc_LMB_90s <- Opin_Back_Calc_LMB %>%
+  filter(Years == "90s")
+
+Opin_Back_Calc_LMB_2020s <- Opin_Back_Calc_LMB %>%
+  filter(Years == "2020s")
+
+Opin_lm_LMB_90s <- lm(bclen ~ ann, data = Opin_Back_Calc_LMB_90s)
+coef(Opin_lm_LMB_90s)[1] ## Intercept - 64.59307 ##
+coef(Opin_lm_LMB_90s)[2] ## Slope - 44.23905 ##
+
+davies.test(Opin_lm_LMB_90s, ~ ann) ## MATURATION - 4.1111 ##
+
+Opin_lm_LMB_2020s <- lm(bclen ~ ann, data = Opin_Back_Calc_LMB_2020s)
+coef(Opin_lm_LMB_2020s)[1] ## Intercept - 85.02163 ##
+coef(Opin_lm_LMB_2020s)[2] ## Slope - 50.1566 ##
+
+davies.test(Opin_lm_LMB_2020s, ~ ann) ## MATURATION - 3.3333 ##
+
+Opin_lm_LMB <- lm(bclen ~ ann + Years, data = Opin_Back_Calc_LMB)
+anova(Opin_lm_LMB) ## P < 0.001 *** ##
+summary(Opin_lm_LMB)
+
+### Long ----
+
+Long_Back_Calc <- LMB_Back_Calc_Length_FL %>%
+  filter(Lake == "Long")
+
+Long_Back_Calc_Summary <- Long_Back_Calc %>%
+  group_by(Years, ann) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Long_Back_Calc_Sig <- data.frame(Lake = "Long", bclen = 400, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 species = factor("LMB", levels = c("LMB")))
+
+Long_Maturation_90s <- data.frame(Lake = "Long", bclen = 215, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    species = factor("LMB", levels = c("LMB")))
+
+Long_Maturation_2020s <- data.frame(Lake = "Long", bclen = 292, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    species = factor("LMB", levels = c("LMB")))
+
+Long_Back_Calc_Plot <- ggplot(Long_Back_Calc, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  facet_wrap(~ species) +
+  labs(title = "Long") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 500, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 22),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  geom_text(data = Long_Back_Calc_Sig, label = "*", size = 22, aes(x = 2, y = 400)) +
+  geom_text(data = Long_Maturation_90s, label = "*", size = 22, aes(x = 4.3333, y = 220), color = "red") +
+  geom_text(data = Long_Maturation_2020s, label = "*", size = 22, aes(x = 4.5556, y = 297), color = "red") +
+  scale_x_continuous(breaks = seq(0, 10, by = 1))
+
+#### Stats ----
+
+Long_Back_Calc_90s <- Long_Back_Calc %>%
+  filter(Years == "90s")
+
+Long_Back_Calc_2020s <- Long_Back_Calc %>%
+  filter(Years == "2020s")
+
+Long_lm_90s <- lm(bclen ~ ann, data = Long_Back_Calc_90s)
+coef(Long_lm_90s)[1] ## Intercept - 47.913 ##
+coef(Long_lm_90s)[2] ## Slope - 41.38138 ##
+
+davies.test(Long_lm_90s, ~ ann) ## MATURATION - 4.3333 ##
+
+Long_lm_2020s <- lm(bclen ~ ann, data = Long_Back_Calc_2020s)
+coef(Long_lm_2020s)[1] ## Intercept - 84.82804 ##
+coef(Long_lm_2020s)[2] ## Slope - 45.66113 ##
+
+davies.test(Long_lm_2020s, ~ ann) ## MATURATION - 4.5556 ##
+
+Long_lm <- lm(bclen ~ ann + Years, data = Long_Back_Calc)
+anova(Long_lm) ## P < 0.001 *** ##
+summary(Long_lm)
+
+### Millers ----
+
+Millers_Back_Calc <- SMB_Back_Calc_Length_FL %>%
+  filter(Lake == "Millers") %>%
+  filter(species == "SMB")
+
+Millers_Back_Calc_Summary <- Millers_Back_Calc %>%
+  group_by(Years, ann) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Millers_Back_Calc_Sig <- data.frame(Lake = "Millers", bclen = 400, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 species = factor("SMB", levels = c("SMB")))
+
+Millers_Maturation_90s <- data.frame(Lake = "Millers", bclen = 205, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       species = factor("SMB", levels = c("SMB")))
+
+Millers_Maturation_2020s <- data.frame(Lake = "Millers", bclen = 245, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       species = factor("SMB", levels = c("SMB")))
+
+Millers_Back_Calc_Plot <- ggplot(Millers_Back_Calc, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  labs(title = "Millers") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 500, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0.5, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 22),
+        legend.position = "none") +
+  geom_text(data = Millers_Back_Calc_Sig, label = "*", size = 22, aes(x = 2, y = 400)) +
+  geom_text(data = Millers_Maturation_90s, label = "*", size = 22, aes(x = 4.1111, y = 205), color = "red") +
+  geom_text(data = Millers_Maturation_2020s, label = "*", size = 22, aes(x = 3.6667, y = 245), color = "red") +
+  scale_x_continuous(breaks = seq(0, 10, by = 1)) +
+  facet_wrap(~ species)
+
+#### Stats ----
+
+Millers_Back_Calc_90s <- Millers_Back_Calc %>%
+  filter(Years == "90s")
+
+Millers_Back_Calc_2020s <- Millers_Back_Calc %>%
+  filter(Years == "2020s")
+
+Millers_lm_90s <- lm(bclen ~ ann, data = Millers_Back_Calc_90s)
+coef(Millers_lm_90s)[1] ## Intercept - 72.9605 ##
+coef(Millers_lm_90s)[2] ## Slope - 34.63667 ##
+
+davies.test(Millers_lm_90s, ~ ann) ## MATURATION - 4.1111 ##
+
+Millers_lm_2020s <- lm(bclen ~ ann, data = Millers_Back_Calc_2020s)
+coef(Millers_lm_2020s)[1] ## Intercept - 80.29754 ##
+coef(Millers_lm_2020s)[2] ## Slope - 48.37534 ##
+
+davies.test(Millers_lm_2020s, ~ ann) ## MATURATION - 3.6667 ##
+
+Millers_lm <- lm(bclen ~ ann + Years, data = Millers_Back_Calc)
+anova(Millers_lm) ## P < 0.001 *** ##
+summary(Millers_lm)
+
+### Cowplot ----
+
+plot_grid(Charles_Back_Calc_Plot, SMB_Opin_Back_Calc_Plot, Millers_Back_Calc_Plot)
+
+plot_grid(LMB_Opin_Back_Calc_Plot, Long_Back_Calc_Plot)
+
+
+## TRACINGS ----
+
+### Prep ----
+
+Filtered_Age_Samples <- Age_Data %>%
+  filter(Omission == 0)
+
+Age_Sample_Summary <- Filtered_Age_Samples %>%
+  group_by(Years, Lake, species) %>%
+  dplyr::select(c("agecap")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.))))
+
+
+## Add Scale Radial Measurement (RadCap) ##
+
+Age_Data_Radcap <- addRadCap(Filtered_Age_Samples, in.pre = "anu", in.var = NULL , var.name = "radcap")
+
+
+## Convert Annuli Increments to Radii Increments ##
+
+Age_Data_Radial <- gConvert(Age_Data_Radcap, in.pre = "anu", out.type = "rad")
+
+
+#### Back Calculation ----
+
+## Fraser-Lee ##
+
+aStandard("Largemouth Bass")
+aStandard("Smallmouth Bass")
+StdIntLit
+
+
+LMB_Age_Data_Radial <- Age_Data_Radial %>%
+  filter(species == "LMB")
+
+LMB_Age_Data_Radial_BCLEN <- backCalc(LMB_Age_Data_Radial, lencap = TL, BCM = "FRALE", 
+                                    inFormat = "wide", 
+                                    outFormat = "long", a = 20, digits = 0)
+
+LMB_BCLEN_Summary <- LMB_Age_Data_Radial_BCLEN %>%
+  group_by(Years, Lake, species, ann) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE)))
+
+
+SMB_Age_Data_Radial <- Age_Data_Radial %>%
+  filter(species == "SMB")
+
+SMB_Age_Data_Radial_BCLEN <- backCalc(SMB_Age_Data_Radial, lencap = TL, BCM = "FRALE", 
+                                    inFormat = "wide", 
+                                    outFormat = "long", a = 35, digits = 0)
+
+SMB_BCLEN_Summary <- SMB_Age_Data_Radial_BCLEN %>%
+  group_by(Years, Lake, species, ann) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE)))
+
+BCLEN_All <- rbind(LMB_Age_Data_Radial_BCLEN, SMB_Age_Data_Radial_BCLEN) %>%
+  select(-Ager_1, -Confidence, -Ager_2, -Confidence2, -Agree,
+         -One_Off, -Two_Off, -Three_Plus_Off, -Q_Score,
+         -Omission, -Revisited, -Notes)
+
+
+### Charleston ----
+
+Charles_BCLEN <- BCLEN_All %>%
+  filter(Lake == "Charleston") %>%
+  mutate(species = fct_relevel(species, c("LMB", "SMB"))) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+
+headtail(Charles_BCLEN)
+
+
+Charles_SMB_Maturation_90s <- data.frame(Lake = "Charleston", bclen = 287, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                     Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_SMB_Maturation_2020s <- data.frame(Lake = "Charleston", bclen = 265, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_LMB_Maturation_90s <- data.frame(Lake = "Charleston", bclen = 260, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                         Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_LMB_Maturation_2020s <- data.frame(Lake = "Charleston", bclen = 270, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                           Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_LMB_BCLEN_Sig <- data.frame(Lake = "Charleston", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                           Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_SMB_BCLEN_Sig <- data.frame(Lake = "Charleston", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+
+Charles_BCLEN_Plot <- ggplot(Charles_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  labs(title = "A") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 18),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  geom_text(data = Charles_SMB_Maturation_90s, label = "*", size = 22, aes(x = 5.8889, y = 287), color = "#D3AF37") +
+  geom_text(data = Charles_SMB_Maturation_2020s, label = "*", size = 22, aes(x = 3.6667, y = 265), color = "#D3AF37") +
+  geom_text(data = Charles_LMB_Maturation_90s, label = "*", size = 22, aes(x = 4.6667, y = 260), color = "#D3AF37") +
+  geom_text(data = Charles_LMB_Maturation_2020s, label = "*", size = 22, aes(x = 3.6667, y = 270), color = "#D3AF37") +
+  geom_text(data = Charles_LMB_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 450), color = "black") +
+  geom_text(data = Charles_SMB_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 450), color = "black") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+##### Stats ----
+
+###### SMB ----
+
+SMB_Charles_BCLEN <- Charles_BCLEN %>%
+  filter(species == "SMB")
+
+Charles_SMB_ANCOVA <- lm(bclen ~ ann * Years, data = SMB_Charles_BCLEN)
+anova(Charles_SMB_ANCOVA) # Type 1 Test ## P < 0.001 ##
+summary(Charles_SMB_ANCOVA) # Coefficients, interactions
+coef(Charles_SMB_ANCOVA) # 90s - Intercept (44.83) Slope (42.99)
+                         # 2020s - Intercept (83.42) Slope (49.58)
+
+
+## MATURATION ##
+
+SMB_Charles_BCLEN_90s <- SMB_Charles_BCLEN %>%
+  filter(Years == "90s")
+
+SMB_Charles_BCLEN_2020s <- SMB_Charles_BCLEN %>%
+  filter(Years == "2020s")
+
+Charles_lm_SMB_90s <- lm(bclen ~ ann, data = SMB_Charles_BCLEN_90s)
+davies.test(Charles_lm_SMB_90s, ~ ann) ## MATURATION - 5.8889 ##
+
+Charles_lm_SMB_2020s <- lm(bclen ~ ann, data = SMB_Charles_BCLEN_2020s)
+davies.test(Charles_lm_SMB_2020s, ~ ann) ## MATURATION - 3.6667 ##
+
+
+###### LMB ----
+
+LMB_Charles_BCLEN <- Charles_BCLEN %>%
+  filter(species == "LMB")
+
+Charles_LMB_ANCOVA <- lm(bclen ~ ann * Years, data = LMB_Charles_BCLEN)
+anova(Charles_LMB_ANCOVA) # Type 1 Test ## P < 0.001 ##
+summary(Charles_LMB_ANCOVA) # Coefficients, interactions
+coef(Charles_LMB_ANCOVA) # 90s - Intercept (61.18) Slope (40.53)
+                        # 2020s - Intercept (72.89) Slope (53.56)
+
+
+## MATURATION ##
+
+LMB_Charles_BCLEN_90s <- LMB_Charles_BCLEN %>%
+  filter(Years == "90s")
+
+LMB_Charles_BCLEN_2020s <- LMB_Charles_BCLEN %>%
+  filter(Years == "2020s")
+
+Charles_lm_LMB_90s <- lm(bclen ~ ann, data = LMB_Charles_BCLEN_90s)
+davies.test(Charles_lm_LMB_90s, ~ ann) ## MATURATION - 4.6667 ##
+
+Charles_lm_LMB_2020s <- lm(bclen ~ ann, data = LMB_Charles_BCLEN_2020s)
+davies.test(Charles_lm_LMB_2020s, ~ ann) ## MATURATION - 3.6667 ##
+
+
+### Opinicon ----
+
+Opin_BCLEN <- BCLEN_All %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(species = fct_relevel(species, c("LMB", "SMB"))) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+
+Opin_Maturation_SMB_90s_2 <- data.frame(Lake = "Opinicon", bclen = 270, Years = c("90s", "2020s"), lab = "*",
+                                      Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Maturation_SMB_2020s_2 <- data.frame(Lake = "Opinicon", bclen = 295, Years = c("90s", "2020s"), lab = "*",
+                                        Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Maturation_LMB_90s_2 <- data.frame(Lake = "Opinicon", bclen = 240, Years = c("90s", "2020s"), lab = "*",
+                                        Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Maturation_LMB_2020s_2 <- data.frame(Lake = "Opinicon", bclen = 255, Years = c("90s", "2020s"), lab = "*",
+                                          Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_SMB_BCLEN_Sig <- data.frame(Lake = "Opinicon", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+
+Opin_BCLEN_Plot <- ggplot(Opin_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  labs(title = "B") +
+  xlab("Age") +
+  ylab("Back Calculated Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000"), labels = c("90s" = "1990s")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 18),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  geom_text(data = Opin_Maturation_SMB_90s_2, label = "*", size = 22, aes(x = 5, y = 270), color = "#D3AF37") +
+  geom_text(data = Opin_Maturation_SMB_2020s_2, label = "*", size = 22, aes(x = 3.6667, y = 295), color = "#D3AF37") +
+  geom_text(data = Opin_Maturation_LMB_90s_2, label = "*", size = 22, aes(x = 4, y = 240), color = "#D3AF37") +
+  geom_text(data = Opin_Maturation_LMB_2020s_2, label = "*", size = 22, aes(x = 3.3333, y = 255), color = "#D3AF37") +
+  geom_text(data = Opin_SMB_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 450), color = "black") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+##### Stats ----
+
+###### SMB ----
+
+SMB_Opin_BCLEN <- Opin_BCLEN %>%
+  filter(species == "SMB")
+
+Opin_SMB_ANCOVA <- lm(bclen ~ ann * Years, data = SMB_Opin_BCLEN)
+anova(Opin_SMB_ANCOVA) # Type 1 Test ## P < 0.001 ##
+summary(Opin_SMB_ANCOVA) # Coefficients, interactions
+coef(Opin_SMB_ANCOVA) # 90s - Intercept (39.58) Slope (47.12)
+                     # 2020s - Intercept (83.35) Slope (58.95)
+
+## MATURATION ##
+
+SMB_Opin_BCLEN_90s <- SMB_Opin_BCLEN %>%
+  filter(Years == "90s")
+
+SMB_Opin_BCLEN_2020s <- SMB_Opin_BCLEN %>%
+  filter(Years == "2020s")
+
+Opin_lm_SMB_90s <- lm(bclen ~ ann, data = SMB_Opin_BCLEN_90s)
+davies.test(Opin_lm_SMB_90s, ~ ann) ## MATURATION - 5 ##
+
+Opin_lm_SMB_2020s <- lm(bclen ~ ann, data = SMB_Opin_BCLEN_2020s)
+davies.test(Opin_lm_SMB_2020s, ~ ann) ## MATURATION - 3.6667 ##
+
+
+###### LMB ----
+
+LMB_Opin_BCLEN <- Opin_BCLEN %>%
+  filter(species == "LMB")
+
+Opin_LMB_ANCOVA <- lm(bclen ~ ann * Years, data = LMB_Opin_BCLEN)
+anova(Opin_LMB_ANCOVA) # Type 1 Test ## P = 0.262 ##
+summary(Opin_LMB_ANCOVA) # Coefficients, interactions
+coef(Opin_LMB_ANCOVA) # 90s - Intercept (48.66) Slope (47.65)
+                      # 2020s - Intercept (83.02) Slope (50.16)
+
+## MATURATION ##
+
+LMB_Opin_BCLEN_90s <- LMB_Opin_BCLEN %>%
+  filter(Years == "90s")
+
+LMB_Opin_BCLEN_2020s <- LMB_Opin_BCLEN %>%
+  filter(Years == "2020s")
+
+Opin_lm_LMB_90s <- lm(bclen ~ ann, data = LMB_Opin_BCLEN_90s)
+davies.test(Opin_lm_LMB_90s, ~ ann) ## MATURATION - 4 ##
+
+Opin_lm_LMB_2020s <- lm(bclen ~ ann, data = LMB_Opin_BCLEN_2020s)
+davies.test(Opin_lm_LMB_2020s, ~ ann) ## MATURATION - 3.3333 ##
+
+
+### Long ----
+
+Long_BCLEN <- LMB_Age_Data_Radial_BCLEN %>%
+  filter(Lake == "Long") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Long_Maturation_90s_2 <- data.frame(Lake = "Long", bclen = 290, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                  Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass")))
+
+Long_Maturation_2020s_2 <- data.frame(Lake = "Long", bclen = 290, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass")))
+
+Long_BCLEN_Plot <- ggplot(Long_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  labs(title = "C") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 18),
+        legend.position = "none") +
+  geom_text(data = Long_Maturation_90s_2, label = "*", size = 22, aes(x = 4.6667, y = 290), color = "#D3AF37") +
+  geom_text(data = Long_Maturation_2020s_2, label = "*", size = 22, aes(x = 4.5556, y = 290), color = "#D3AF37") +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+#### Stats ----
+
+Long_ANCOVA <- lm(bclen ~ ann * Years, data = Long_BCLEN)
+anova(Long_ANCOVA) # Type 1 Test ## P = 0.7112 ##
+summary(Long_ANCOVA) # Coefficients, interactions
+coef(Long_ANCOVA) # 90s - Intercept (72.09) Slope (45.15)
+                  # 2020s - Intercept (84.83) Slope (45.66)
+
+
+## MATURATION ##
+
+Long_BCLEN_90s <- Long_BCLEN %>%
+  filter(Years == "90s")
+
+Long_BCLEN_2020s <- Long_BCLEN %>%
+  filter(Years == "2020s")
+
+Long_lm_90s <- lm(bclen ~ ann, data = Long_BCLEN_90s)
+davies.test(Long_lm_90s, ~ ann) ## MATURATION - 4.6667 ##
+
+Long_lm_2020s <- lm(bclen ~ ann, data = Long_BCLEN_2020s)
+davies.test(Long_lm_2020s, ~ ann) ## MATURATION - 4.5556 ##
+
+
+### Millers ----
+
+Millers_BCLEN <- SMB_Age_Data_Radial_BCLEN %>%
+  filter(Lake == "Millers") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Millers_Maturation_90s_2 <- data.frame(Lake = "Millers", bclen = 200, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                     Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+Millers_Maturation_2020s_2 <- data.frame(Lake = "Millers", bclen = 245, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+Millers_BCLEN_Sig <- data.frame(Lake = "Millers", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+
+Millers_BCLEN_Plot <- ggplot(Millers_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  labs(title = "D") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#bfbfbf", "#000000"), labels = c("90s" = "1990s")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 18),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  geom_text(data = Millers_Maturation_90s_2, label = "*", size = 22, aes(x = 3.2222, y = 200), color = "#D3AF37") +
+  geom_text(data = Millers_Maturation_2020s_2, label = "*", size = 22, aes(x = 3.6667, y = 245), color = "#D3AF37") +
+  geom_text(data = Millers_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 425), color = "black") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+#### Stats ----
+
+Millers_ANCOVA <- lm(bclen ~ ann * Years, data = Millers_BCLEN)
+anova(Millers_ANCOVA) # Type 1 Test ## P < 0.001 ##
+summary(Millers_ANCOVA) # Coefficients, interactions
+coef(Millers_ANCOVA) # 90s - Intercept (73.25) Slope (41.46)
+                    # 2020s - Intercept (80.30) Slope (48.38)
+
+
+## MATURATION ##
+
+Millers_BCLEN_90s <- Millers_BCLEN %>%
+  filter(Years == "90s")
+
+Millers_BCLEN_2020s <- Millers_BCLEN %>%
+  filter(Years == "2020s")
+
+Millers_lm_90s <- lm(bclen ~ ann, data = Millers_BCLEN_90s)
+davies.test(Long_lm_90s, ~ ann) ## MATURATION - 4.6667 ##
+
+Millers_lm_2020s <- lm(bclen ~ ann, data = Millers_BCLEN_2020s)
+davies.test(Long_lm_2020s, ~ ann) ## MATURATION - 4.5556 ##
+
+
+### Cowplot ----
+
+plot_grid(Charles_BCLEN_Plot, Opin_BCLEN_Plot, Long_BCLEN_Plot, Millers_BCLEN_Plot)
+
+
+# LEN 1 ----
+
+## ALL ----
+
+LEN1 <- BCLEN_All %>%
+  filter(ann == 1) %>%
+  filter(id != "207")
+
+LEN1_Grouped <- LEN1 %>%
+  group_by(Years, Lake, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+## Charleston ----
+
+LEN1_Charles <- LEN1 %>%
+  filter(Lake == "Charleston")
+
+LEN1_Charles_Grouped <- LEN1_Charles %>%
+  group_by(Years, Lake, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+#### Stats ----
+
+##### LMB ----
+
+LEN1_Charles_LMB <- LEN1_Charles %>%
+  filter(species == "LMB")
+
+Anova_LEN1_Charles_LMB <- aov(bclen ~ Years, data = LEN1_Charles_LMB)
+summary(Anova_LEN1_Charles_LMB)
+anova(Anova_LEN1_Charles_LMB)
+Anova(Anova_LEN1_Charles_LMB) ## P < 0.001 ***
+
+##### SMB ----
+
+LEN1_Charles_SMB <- LEN1_Charles %>%
+  filter(species == "SMB")
+
+Anova_LEN1_Charles_SMB <- aov(bclen ~ Years, data = LEN1_Charles_SMB)
+summary(Anova_LEN1_Charles_SMB)
+anova(Anova_LEN1_Charles_SMB)
+Anova(Anova_LEN1_Charles_SMB) ## P < 0.001 ***
+
+
+## Opinicon ----
+
+LEN1_Opin <- LEN1 %>%
+  filter(Lake == "Opinicon")
+
+LEN1_Opin_Grouped <- LEN1_Opin %>%
+  group_by(Years, Lake, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+#### Stats ----
+
+##### LMB ----
+
+LEN1_Opin_LMB <- LEN1_Opin %>%
+  filter(species == "LMB")
+
+Anova_LEN1_Opin_LMB <- aov(bclen ~ Years, data = LEN1_Opin_LMB)
+summary(Anova_LEN1_Opin_LMB)
+anova(Anova_LEN1_Opin_LMB)
+Anova(Anova_LEN1_Opin_LMB) ## P < 0.001 ***
+
+##### SMB ----
+
+LEN1_Opin_SMB <- LEN1_Opin %>%
+  filter(species == "SMB")
+
+Anova_LEN1_Opin_SMB <- aov(bclen ~ Years, data = LEN1_Opin_SMB)
+summary(Anova_LEN1_Opin_SMB)
+anova(Anova_LEN1_Opin_SMB)
+Anova(Anova_LEN1_Opin_SMB) ## P < 0.001 ***
+
+
+## Long ----
+
+LEN1_Long <- LEN1 %>%
+  filter(Lake == "Long")
+
+LEN1_Long_Grouped <- LEN1_Long %>%
+  group_by(Years, Lake, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+#### Stats ----
+
+Anova_LEN1_Long <- aov(bclen ~ Years, data = LEN1_Long)
+summary(Anova_LEN1_Long)
+anova(Anova_LEN1_Long)
+Anova(Anova_LEN1_Long) ## P < 0.001 ***
+
+
+## Millers ----
+
+LEN1_Millers <- LEN1 %>%
+  filter(Lake == "Millers")
+
+LEN1_Millers_Grouped <- LEN1_Millers %>%
+  group_by(Years, Lake, species) %>%
+  dplyr::select(c("bclen")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+#### Stats ----
+
+Anova_LEN1_Millers <- aov(bclen ~ Years, data = LEN1_Millers)
+summary(Anova_LEN1_Millers)
+anova(Anova_LEN1_Millers)
+Anova(Anova_LEN1_Millers) ## P < 0.001 ***
+
+
+# ANNUAL GROWTH ----
+
+ ## Prep ----
+
+## SCALES ##
+
+Annual_Growth_All <- Age_Data_Radial_BCLEN %>%
+  mutate(Annual_Growth = case_when(TL > 0 ~ (TL - len1) / agecap))
+
+## TRACINGS ##
+
+LMB_Age_Data_Radial_BCLEN_Wide <- backCalc(LMB_Age_Data_Radial, lencap = TL, BCM = "FRALE", 
+                                      inFormat = "wide", 
+                                      outFormat = "wide", a = 20, digits = 0)
+
+SMB_Age_Data_Radial_BCLEN_Wide <- backCalc(SMB_Age_Data_Radial, lencap = TL, BCM = "FRALE", 
+                                           inFormat = "wide", 
+                                           outFormat = "wide", a = 35, digits = 0)
+
+
+Annual_Growth_LMB <- LMB_Age_Data_Radial_BCLEN_Wide %>%
+  mutate(Annual_Growth = case_when(TL > 0 ~ (TL - len1) / agecap))
+
+Annual_Growth_SMB <- SMB_Age_Data_Radial_BCLEN_Wide %>%
+  mutate(Annual_Growth = case_when(TL > 0 ~ (TL - len1) / agecap))
+
+
+### Charleston ----
+
+#### LMB ----
+
+Charles_Annual_Growth_LMB <- Annual_Growth_LMB %>%
+  filter(Lake == "Charleston") %>%
+  filter(species == "LMB") %>%
+  filter(Annual_Growth > 0) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Charles_Growth_LMB_Grouped <- Charles_Annual_Growth_LMB %>%
+  group_by(Years, Species_2) %>%
+  dplyr::select(c("Annual_Growth")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+
+Charles_Growth_LMB_Plot <- ggplot(Charles_Growth_LMB_Grouped, mapping = aes(x = Years, y = mean, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.3) +
+  ylab("Avg. Annual Growth (mm)") +
+  labs(title = "A") +
+  ylim(0, 70) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+##### Stats ----
+
+Anova_Charles_Growth_LMB <- aov(Annual_Growth ~ Years, data = Charles_Annual_Growth_LMB)
+summary(Anova_Charles_Growth_LMB)
+anova(Anova_Charles_Growth_LMB)
+Anova(Anova_Charles_Growth_LMB) ## No Significance ##
+
+
+#### SMB ----
+
+Charles_Annual_Growth_SMB <- Annual_Growth_SMB %>%
+  filter(Lake == "Charleston") %>%
+  filter(species == "SMB") %>%
+  filter(Annual_Growth > 0) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Charles_Growth_SMB_Grouped <- Charles_Annual_Growth_SMB %>%
+  group_by(Years, Species_2) %>%
+  dplyr::select(c("Annual_Growth")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+
+Charles_Growth_SMB_Sig <- data.frame(Lake = "Charleston", Annual_Growth = 50, Years = c("90s", "2020s"), lab = "*",
+                                Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+
+Charles_Growth_SMB_Plot <- ggplot(Charles_Growth_SMB_Grouped, mapping = aes(x = Years, y = mean, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.3) +
+  ylab("Avg. Annual Growth (mm)") +
+  labs(title = "A") +
+  ylim(0, 70) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  geom_text(data = Charles_Growth_SMB_Sig, label = "*", size = 22, aes(x = "90s", y = 50)) +
+  theme(strip.text.x = element_text(size = 16))
+
+
+##### Stats ----
+
+Anova_Charles_Growth_SMB <- aov(Annual_Growth ~ Years, data = Charles_Annual_Growth_SMB)
+summary(Anova_Charles_Growth_SMB)
+anova(Anova_Charles_Growth_SMB)
+Anova(Anova_Charles_Growth_SMB) ## P < 0.001 *** ##
+
+
+### Opinicon ----
+
+#### LMB ----
+
+Opin_Annual_Growth_LMB <- Annual_Growth_LMB %>%
+  filter(Lake == "Opinicon") %>%
+  filter(Annual_Growth > 0) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Opin_Growth_LMB_Grouped <- Opin_Annual_Growth_LMB %>%
+  group_by(Years, Species_2) %>%
+  dplyr::select(c("Annual_Growth")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Opin_Growth_LMB_Plot <- ggplot(Opin_Growth_LMB_Grouped, mapping = aes(x = Years, y = mean, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.3) +
+  ylab("Avg. Annual Growth (mm)") +
+  labs(title = "B") +
+  ylim(0, 70) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "none") +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+Anova_Opin_Growth_LMB <- aov(Annual_Growth ~ Years, data = Opin_Annual_Growth_LMB)
+summary(Anova_Opin_Growth_LMB)
+anova(Anova_Opin_Growth_LMB)
+Anova(Anova_Opin_Growth_LMB) ## NO SIGNIFICANCE ##
+
+#### SMB ----
+
+Opin_Annual_Growth_SMB <- Annual_Growth_SMB %>%
+  filter(Lake == "Opinicon") %>%
+  filter(Annual_Growth > 0) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Opin_Growth_SMB_Grouped <- Opin_Annual_Growth_SMB %>%
+  group_by(Years, Species_2) %>%
+  dplyr::select(c("Annual_Growth")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Opin_Growth_SMB_Sig <- data.frame(Lake = "Opinicon", Annual_Growth = 50, Years = c("90s", "2020s"), lab = "*",
+                                     Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+
+Opin_Growth_SMB_Plot <- ggplot(Opin_Growth_SMB_Grouped, mapping = aes(x = Years, y = mean, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.3) +
+  ylab("Avg. Annual Growth (mm)") +
+  labs(title = "B") +
+  ylim(0, 70) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "none") +
+  geom_text(data = Opin_Growth_SMB_Sig, label = "*", size = 22, aes(x = "90s", y = 50)) +
+  theme(strip.text.x = element_text(size = 16))
+
+##### Stats ----
+
+Anova_Opin_Growth_SMB <- aov(Annual_Growth ~ Years, data = Opin_Annual_Growth_SMB)
+summary(Anova_Opin_Growth_SMB)
+anova(Anova_Opin_Growth_SMB)
+Anova(Anova_Opin_Growth_SMB) ## P < 0.001 *** ##
+
+### Long ----
+
+Long_Annual_Growth <- Annual_Growth_LMB %>%
+  filter(Lake == "Long") %>%
+  filter(Annual_Growth > 0) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+
+Long_Growth_Grouped <- Long_Annual_Growth %>%
+  group_by(Years, Species_2) %>%
+  dplyr::select(c("Annual_Growth")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+
+Long_Growth_Plot <- ggplot(Long_Growth_Grouped, mapping = aes(x = Years, y = mean, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.3) +
+  ylab("Avg. Annual Growth (mm)") +
+  labs(title = "C") +
+  ylim(0, 70) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        legend.position = "none",
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_text(size = 22)) +
+  theme(strip.text.x = element_text(size = 16)) +
+  scale_x_discrete(labels = X_Text_Labels)
+
+#### Stats ----
+
+Anova_Long_Growth <- aov(Annual_Growth ~ Years, data = Long_Annual_Growth)
+summary(Anova_Long_Growth)
+anova(Anova_Long_Growth)
+Anova(Anova_Long_Growth) ## NO SIGNIFICANCE ##
+
+### Millers ----
+
+Millers_Annual_Growth <- Annual_Growth_SMB %>%
+  filter(Lake == "Millers") %>%
+  filter(species == "SMB") %>%
+  filter(Annual_Growth > 0) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Millers_Growth_Grouped <- Millers_Annual_Growth %>%
+  group_by(Years, Species_2) %>%
+  dplyr::select(c("Annual_Growth")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "sd" = ~ sd(., na.rm = TRUE),
+    "se" = ~ sd(., na.rm = TRUE) / sqrt(sum(!is.na(.))),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE)))
+
+Millers_Growth_Plot <- ggplot(Millers_Growth_Grouped, mapping = aes(x = Years, y = mean, fill = Years)) +
+  geom_bar(position = "Dodge", stat = "identity", alpha = 0.7) +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 0.3) +
+  ylab("Avg. Annual Growth (mm)") +
+  labs(title = "C") +
+  ylim(0, 70) +
+  scale_fill_manual(values = c("#bfbfbf", "#000000")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_text(size = 22),
+        axis.text.y = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.ticks.x = element_blank(),
+        axis.text.x = element_text(size = 22),
+        legend.position = "none") +
+  theme(strip.text.x = element_text(size = 16)) +
+  scale_x_discrete(labels = X_Text_Labels)
+
+
+#### Stats ----
+
+Anova_Millers_Growth <- aov(Annual_Growth ~ Years, data = Millers_Annual_Growth)
+summary(Anova_Millers_Growth)
+anova(Anova_Millers_Growth)
+Anova(Anova_Millers_Growth) ## NO SIGNIFICANCE ##
+
+## Cowplot ----
+
+plot_grid(Charles_Growth_LMB_Plot, Opin_Growth_LMB_Plot, Long_Growth_Plot)
+plot_grid(Charles_Growth_SMB_Plot, Opin_Growth_SMB_Plot, Millers_Growth_Plot)
+
+
+# VON BERT ----
+
+### Prep ###
+
+Von_Bert_All <- Age_Data %>%
+  select(-id, -Ager_1, -Ager_2, -Confidence, -Confidence2, -Agree,
+         -One_Off, -Two_Off, -Three_Plus_Off, -anu1, -anu2, -anu3, -anu4,
+         -anu5, -anu6, -anu7, -anu8, -anu9, -anu10, -anu11, -anu12, -anu13,
+         -Q_Score, -Omission, -Revisited, -Notes) %>%
+  mutate(Lake = fct_relevel(Lake, c("Charleston", "Opinicon", "Long", "Millers"))) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Von_Bert_All_Summary <- Von_Bert_All %>%
+  group_by(Years, Lake, species, agecap) %>%
+  dplyr::select(c("TL")) %>%
+  summarise_all(list(
+    "sample_size" = ~ sum(!is.na(.)),
+    "mean" = ~ mean(., na.rm = TRUE),
+    "median" = ~ median(., na.rm = TRUE),
+    "variance" = ~ var(., na.rm = TRUE),
+    "5th" = ~ quantile(., .05, na.rm = TRUE),
+    "25th" = ~ quantile(., .25, na.rm = TRUE),
+    "50th" = ~ quantile(., 0.5, na.rm = TRUE),
+    "75th" = ~ quantile(., 0.75, na.rm = TRUE),
+    "95th" = ~ quantile(., .95, na.rm = TRUE)))
+
+
+#### Charleston ----
+
+VB_Charles <- filter(Von_Bert_All, Lake == "Charleston") %>%
+  mutate(Lake = fct_relevel(Species_2, c("Largemouth Bass", "Smallmouth Bass")))
+
+VB_Charles_Plot <- ggplot(VB_Charles, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Charles,
+              formula = y~Linf*(1-exp(-k*(x--0.024))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  labs(title = "A") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_color_manual(values = c("#bfbfbf", "#636363")) +
+  scale_x_continuous(breaks = seq(2, 14, by = 2)) +
+  ylim(250, 500) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 1),
+        legend.position = "none",
+        panel.background = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 22),
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22)) +
+  theme(strip.text.x = element_text(size = 16)) +
+  facet_wrap(~ Species_2)
+
+
+##### Stats ----
+
+###### LMB ----
+
+VB_Charles_LMB_90s <- VB_Charles %>%
+  filter(Years == "90s") %>%
+  filter(species == "LMB")
+
+NLS_Charles_LMB_90s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.024))), 
+                           data = VB_Charles_LMB_90s, 
+                           start = list(Linf = 500, k = 0.5))
+summary(NLS_Charles_LMB_90s) # Linf = 448.37, K = 0.27
+
+VB_Charles_LMB_20s <- VB_Charles %>%
+  filter(Years == "2020s") %>%
+  filter(species == "LMB")
+
+NLS_Charles_LMB_20s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.024))), 
+                           data = VB_Charles_LMB_20s, 
+                           start = list(Linf = 500, k = 0.5))
+summary(NLS_Charles_LMB_20s) # Linf = 453.56, K = 0.34
+
+# K Change - 0.07
+
+###### SMB ----
+
+VB_Charles_SMB_90s <- VB_Charles %>%
+  filter(Years == "90s") %>%
+  filter(species == "SMB")
+
+NLS_Charles_SMB_90s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.004))), 
+                           data = VB_Charles_SMB_90s, 
+                           start = list(Linf = 500, k = 0.5))
+summary(NLS_Charles_SMB_90s) # Linf = 572.94, K = 0.14
+
+VB_Charles_SMB_20s <- VB_Charles %>%
+  filter(Years == "2020s") %>%
+  filter(species == "SMB")
+
+NLS_Charles_SMB_20s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.004))), 
+                           data = VB_Charles_SMB_20s, 
+                           start = list(Linf = 500, k = 0.5))
+summary(NLS_Charles_SMB_20s) # Linf = 458.23, K = 0.33
+
+# K Change - 0.19
+
+#### Opinicon ----
+
+VB_Opin <- filter(Von_Bert_All, Lake == "Opinicon") %>%
+  mutate(Lake = fct_relevel(Species_2, c("Largemouth Bass", "Smallmouth Bass")))
+
+VB_Opin_Plot <- ggplot(VB_Opin, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Opin,
+              formula = y~Linf*(1-exp(-k*(x--0.024))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  labs(title = "B") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_color_manual(values = c("#bfbfbf", "#636363"), labels = c("90s" = "1990s")) +
+  scale_x_continuous(breaks = seq(2, 12, by = 2)) +
+  ylim(250, 500) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.x = element_blank(),
+        axis.text.x = element_text(size = 22),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  theme(strip.text.x = element_text(size = 16)) +
+  facet_wrap(~ Species_2)
+
+##### Stats ----
+
+###### LMB ----
+
+VB_Opin_LMB_90s <- VB_Opin %>%
+  filter(Years == "90s") %>%
+  filter(species == "LMB")
+
+NLS_Opin_LMB_90s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.024))), 
+                        data = VB_Opin_LMB_90s, 
+                        start = list(Linf = 500, k = 0.5))
+summary(NLS_Opin_LMB_90s) # L - Inf = 479.05, K = 0.22
+
+VB_Opin_LMB_20s <- VB_Opin %>%
+  filter(Years == "2020s") %>%
+  filter(species == "LMB")
+
+NLS_Opin_LMB_20s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.024))), 
+                        data = VB_Opin_LMB_20s, 
+                        start = list(Linf = 500, k = 0.5))
+summary(NLS_Opin_LMB_20s) # L - Inf = 408.06, K = 0.48
+
+# K Change - 0.26
+
+###### SMB ----
+
+VB_Opin_SMB_90s <- VB_Opin %>%
+  filter(Years == "90s") %>%
+  filter(species == "SMB")
+
+NLS_Opin_SMB_90s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.004))), 
+                           data = VB_Opin_SMB_90s, 
+                           start = list(Linf = 500, k = 0.5))
+summary(NLS_Opin_SMB_90s) # Linf = 572.94, K = 0.14
+
+VB_Opin_SMB_20s <- VB_Opin %>%
+  filter(Years == "2020s") %>%
+  filter(species == "SMB")
+
+NLS_Opin_SMB_20s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.004))), 
+                           data = VB_Opin_SMB_20s, 
+                           start = list(Linf = 500, k = 0.5))
+summary(NLS_Opin_SMB_20s) # Linf = 458.23, K = 0.33
+
+# K Change - 0.19
+
+
+#### Long ----
+
+VB_Long <- filter(Von_Bert_All, Lake == "Long")
+
+VB_Long_Plot <- ggplot(VB_Long, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Long,
+              formula = y~Linf*(1-exp(-k*(x--0.024))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  labs(title = "C") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_x_continuous(breaks = seq(2, 12, by = 2)) +
+  ylim(250, 500) +
+  scale_color_manual(values = c("#bfbfbf", "#636363")) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        legend.position = "none",
+        axis.text.y = element_text(size = 22),
+        axis.title.y = element_text(size = 22),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 22)) +
+  theme(strip.text.x = element_text(size = 16)) +
+  facet_wrap(~ Species_2)
+
+##### Stats ----
+
+VB_Long_90s <- VB_Long %>%
+  filter(Years == "90s")
+
+NLS_Long_90s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.024))), 
+                    data = VB_Long_90s, 
+                    start = list(Linf = 500, k = 0.5))
+summary(NLS_Long_90s) # L - Inf = 505.28, K = 0.20
+
+
+VB_Long_20s <- VB_Long %>%
+  filter(Years == "2020s")
+
+NLS_Long_20s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.024))), 
+                    data = VB_Long_20s, 
+                    start = list(Linf = 500, k = 0.5))
+summary(NLS_Long_20s) # L - Inf = 405.53, K = 0.48
+
+# K Change - 0.28
+
+
+#### Millers -----
+
+VB_Millers <- filter(Von_Bert_All, Lake == "Millers") %>%
+  filter(species == "SMB")
+
+VB_Millers_Plot <- ggplot(VB_Millers, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Millers,
+              formula = y~Linf*(1-exp(-k*(x--0.004))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  labs(title = "D") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_color_manual(values = c("#bfbfbf", "#636363"), labels = c("90s" = "1990s")) +
+  scale_x_continuous(breaks = seq(2, 12, by = 2)) +
+  ylim(250, 500) +
+  theme(plot.title = element_text(hjust = 0, size = 24),
+        panel.border = element_rect(colour = "black", fill = NA, size = 1),
+        panel.background = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.y = element_blank(),
+        axis.title.x = element_text(size = 22),
+        axis.text.x = element_text(size = 22),
+        legend.title = element_text(size = 22),
+        legend.text = element_text(size = 22)) +
+  theme(strip.text.x = element_text(size = 16)) +
+  facet_wrap(~ Species_2)
+
+##### Stats ----
+
+VB_Millers_90s <- VB_Millers %>%
+  filter(Years == "90s")
+
+NLS_Millers_90s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.004))), 
+                       data = VB_Millers_90s, 
+                       start = list(Linf = 500, k = 0.5))
+summary(NLS_Millers_90s) # Linf = 534.84, K = 0.17
+
+
+VB_Millers_20s <- VB_Millers %>%
+  filter(Years == "2020s")
+
+NLS_Millers_20s <- nls(TL ~ Linf * (1-exp(-k*(agecap - -0.004))), 
+                       data = VB_Millers_20s, 
+                       start = list(Linf = 500, k = 0.5))
+summary(NLS_Millers_20s) # Linf = 398.72, K = 0.35
+
+# K Change - 0.18
+
+
+### Cowplot ----
+
+plot_grid(VB_Charles_Plot, VB_Opin_Plot, VB_Long_Plot, VB_Millers_Plot)
+
+
+
+
+# AFS Plots ----
+
+## VISUAL TL ----
+
+### SMB ----
+
+SMB_TL <- Daves_TL_Data %>%
+  filter(Species == "SMB") %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Millers", "Charleston", "Opinicon"))) %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+  
+
+SMB_Vis_Plot <- ggplot(SMB_TL, mapping = aes(x = Lake, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.2, jitter.height = 0.2), alpha = 0.5) +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Smallmouth Bass") +
+  ylab("Total Length") +
+  scale_x_discrete(labels = c("Control", "Site 1", "Site 2")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(9, 12, 15, 18, 21)) +
+  theme(legend.position = "none") +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(9, 20))
+
+### LMB ----
+
+LMB_TL <- Daves_TL_Data %>%
+  filter(Species == "LMB") %>%
+  filter(Lake %in% c("Long", "Charleston", "Opinicon")) %>%
+  mutate(Lake = fct_relevel(Lake, c("Long", "Charleston", "Opinicon"))) %>%
+  mutate(Species_2 = case_when(Species == "SMB" ~ "Smallmouth Bass",
+                               Species == "LMB" ~ "Largemouth Bass"))
+
+LMB_Vis_Plot <- ggplot(LMB_TL, mapping = aes(x = Lake, y = Visual_TL, fill = Years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.2, jitter.height = 0.2), alpha = 0.5) +
+  theme_get() +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 6, color="orange",
+               position = position_dodge2(width = 0.75,   
+                                          preserve = "single")) +
+  labs(title = "Largemouth Bass") +
+  ylab("Total Length") +
+  scale_x_discrete(labels = c("Control", "Site 1", "Site 2")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5)) +
+  scale_fill_manual(values = c("#5A966B", "#B7D4BF")) +
+  scale_y_continuous(breaks = c(9, 12, 15, 18, 21)) +
+  theme(axis.title.y = element_blank()) +
+  theme(axis.title.x = element_blank()) +
+  coord_cartesian(ylim = c(9, 20))
+
+plot_grid(SMB_Vis_Plot, LMB_Vis_Plot, align = "h")
+
+
+## MATURATION ----
+
+### Sites 1/2 ----
+
+Charles_BCLEN <- BCLEN_All %>%
+  filter(Lake == "Charleston") %>%
+  mutate(species = fct_relevel(species, c("LMB", "SMB"))) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+
+Charles_SMB_Maturation_90s <- data.frame(Lake = "Charleston", bclen = 287, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                         Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_SMB_Maturation_2020s <- data.frame(Lake = "Charleston", bclen = 265, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                           Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_LMB_Maturation_90s <- data.frame(Lake = "Charleston", bclen = 260, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                         Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_LMB_Maturation_2020s <- data.frame(Lake = "Charleston", bclen = 270, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                           Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_LMB_BCLEN_Sig <- data.frame(Lake = "Charleston", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_SMB_BCLEN_Sig <- data.frame(Lake = "Charleston", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+
+Thesis_BCLEN_1 <- ggplot(Charles_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  theme_get() +
+  labs(title = "Site 1") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = "none",
+        axis.text.x = element_text (size = 22)) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  geom_text(data = Charles_SMB_Maturation_90s, label = "*", size = 22, aes(x = 5.8889, y = 287), color = "orange") +
+  geom_text(data = Charles_SMB_Maturation_2020s, label = "*", size = 22, aes(x = 3.6667, y = 265), color = "orange") +
+  geom_text(data = Charles_LMB_Maturation_90s, label = "*", size = 22, aes(x = 4.6667, y = 260), color = "orange") +
+  geom_text(data = Charles_LMB_Maturation_2020s, label = "*", size = 22, aes(x = 3.6667, y = 270), color = "orange") +
+  geom_text(data = Charles_LMB_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 450), color = "black") +
+  geom_text(data = Charles_SMB_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 450), color = "black") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+
+Opin_BCLEN <- BCLEN_All %>%
+  filter(Lake == "Opinicon") %>%
+  mutate(species = fct_relevel(species, c("LMB", "SMB"))) %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+
+Opin_Maturation_SMB_90s_2 <- data.frame(Lake = "Opinicon", bclen = 270, Years = c("90s", "2020s"), lab = "*",
+                                        Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Maturation_SMB_2020s_2 <- data.frame(Lake = "Opinicon", bclen = 295, Years = c("90s", "2020s"), lab = "*",
+                                          Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Maturation_LMB_90s_2 <- data.frame(Lake = "Opinicon", bclen = 240, Years = c("90s", "2020s"), lab = "*",
+                                        Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_Maturation_LMB_2020s_2 <- data.frame(Lake = "Opinicon", bclen = 255, Years = c("90s", "2020s"), lab = "*",
+                                          Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Opin_SMB_BCLEN_Sig <- data.frame(Lake = "Opinicon", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                 Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+
+Thesis_BCLEN_2 <- ggplot(Opin_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  theme_get() +
+  labs(title = "Site 2") +
+  xlab("Age") +
+  ylab("Back Calculated Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.text.x = element_text (size = 22)) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  geom_text(data = Opin_Maturation_SMB_90s_2, label = "*", size = 22, aes(x = 5, y = 270), color = "orange") +
+  geom_text(data = Opin_Maturation_SMB_2020s_2, label = "*", size = 22, aes(x = 3.6667, y = 295), color = "orange") +
+  geom_text(data = Opin_Maturation_LMB_90s_2, label = "*", size = 22, aes(x = 4, y = 240), color = "orange") +
+  geom_text(data = Opin_Maturation_LMB_2020s_2, label = "*", size = 22, aes(x = 3.3333, y = 255), color = "orange") +
+  geom_text(data = Opin_SMB_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 450), color = "black") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+plot_grid(Thesis_BCLEN_1, Thesis_BCLEN_2, align = "h")
+
+
+### Sites 3/4 ----
+
+Long_BCLEN <- LMB_Age_Data_Radial_BCLEN %>%
+  filter(Lake == "Long") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Long_Maturation_90s_2 <- data.frame(Lake = "Long", bclen = 290, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                    Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass")))
+
+Long_Maturation_2020s_2 <- data.frame(Lake = "Long", bclen = 290, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                      Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass")))
+
+
+Thesis_BCLEN_3 <- ggplot(Long_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  theme_get() +
+  labs(title = "Control") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.x = element_text(size = 22),
+        legend.position = "none") +
+  geom_text(data = Long_Maturation_90s_2, label = "*", size = 22, aes(x = 4.6667, y = 290), color = "orange") +
+  geom_text(data = Long_Maturation_2020s_2, label = "*", size = 22, aes(x = 4.5556, y = 290), color = "orange") +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+
+Millers_BCLEN <- SMB_Age_Data_Radial_BCLEN %>%
+  filter(Lake == "Millers") %>%
+  mutate(Species_2 = case_when(species == "SMB" ~ "Smallmouth Bass",
+                               species == "LMB" ~ "Largemouth Bass"))
+
+Millers_Maturation_90s_2 <- data.frame(Lake = "Millers", bclen = 200, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                       Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+Millers_Maturation_2020s_2 <- data.frame(Lake = "Millers", bclen = 245, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                         Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+Millers_BCLEN_Sig <- data.frame(Lake = "Millers", bclen = 450, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+
+Thesis_BCLEN_4 <- ggplot(Millers_BCLEN, mapping = aes(x = ann, y = bclen, color = Years)) +
+  geom_point() +
+  geom_jitter(position = position_jitterdodge(jitter.width = 0.7, jitter.height = 0.2), alpha = 0.2) +
+  geom_smooth() +
+  theme_get() +
+  labs(title = "Control") +
+  xlab("Age") +
+  ylab("Back Calc. Length") +
+  scale_y_continuous(breaks = seq(0, 550, by = 50)) +
+  scale_color_manual(values = c("#5A966B", "#B7D4BF")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.y = element_blank(),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.x = element_text(size = 22)) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  geom_text(data = Millers_Maturation_90s_2, label = "*", size = 22, aes(x = 3.2222, y = 200), color = "orange") +
+  geom_text(data = Millers_Maturation_2020s_2, label = "*", size = 22, aes(x = 3.6667, y = 245), color = "orange") +
+  geom_text(data = Millers_BCLEN_Sig, label = "*", size = 22, aes(x = 2, y = 425), color = "black") +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+
+plot_grid(Thesis_BCLEN_3, Thesis_BCLEN_4, align = "h")
+
+
+## AGE ----
+
+### Sites 1/2 ----
+
+
+Charles_Age_Sig_LMB <- data.frame(Lake = "Charleston", Density = 0.25, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                  Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Charles_Age_Sig_SMB <- data.frame(Lake = "Charleston", Density = 0.25, Years = c("90s", "2020s"), lab = "*", color = "black",
+                                  Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+
+Thesis_Age_1 <- ggplot(Charles_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "Site 1") +
+  ylab("Density") +
+  xlab("Age") +
+  ylim(0, 0.7) +
+  theme_get() +
+  scale_fill_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = "none") +
+  geom_text(data = Charles_Age_Sig_SMB, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+
+
+Opin_Age_Sig_SMB <- data.frame(Lake = "Opinicon", Density = 0.25, Years = c("90s", "2020s"), lab = "*", color = "black",
+                               Species_2 = factor("Smallmouth Bass", levels = c("Largemouth Bass", "Smallmouth Bass")))
+
+Thesis_Age_2 <- ggplot(Opin_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "Site 2") +
+  xlab("Age") +
+  ylim(0, 0.7) +
+  theme_get() +
+  scale_fill_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank()) +
+  geom_text(data = Opin_Age_Sig_SMB, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+plot_grid(Thesis_Age_1, Thesis_Age_2, align = "h")
+
+
+### Sites 3/4 ----
+
+
+Long_Age_Sig <- data.frame(Lake = "Long", Density = 0.35, Years = c("90s", "2020s"), lab = "*", color = "black",
+                           Species_2 = factor("Largemouth Bass", levels = c("Largemouth Bass")))
+
+Thesis_Age_3 <- ggplot(Long_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "Control") +
+  ylab("Density") +
+  xlab("Age") +
+  ylim(0, 0.7) +
+  theme_get() +
+  scale_fill_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = "none") +
+  geom_text(data = Long_Age_Sig, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+
+Millers_Age_Sig <- data.frame(Lake = "Millers", Density = 0.35, Years = c("90s", "2020s"), lab = "*", color = "black",
+                              Species_2 = factor("Smallmouth Bass", levels = c("Smallmouth Bass")))
+
+Thesis_Age_4 <- ggplot(Millers_Age, mapping = aes(x = agecap, fill = Years)) +
+  geom_density(alpha = 0.5, bw = 0.6, position = "identity") +
+  labs(title = "Control") +
+  xlab("Age") +
+  ylim(0, 0.7) +
+  theme_get() +
+  scale_fill_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  scale_x_continuous(breaks = seq(0, 13, by = 1)) +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.title.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.text.y = element_blank()) +
+  geom_text(data = Millers_Age_Sig, label = "*", size = 22, aes(x = 9.5, y = 0.35)) +
+  facet_wrap(~ Species_2) +
+  theme(strip.text.x = element_text(size = 24))
+
+
+plot_grid(Thesis_Age_3, Thesis_Age_4, align = "h")
+
+
+## VB ----
+
+### Sites 1/2 ----
+
+Thesis_VB_1 <- ggplot(VB_Charles, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Charles,
+              formula = y~Linf*(1-exp(-k*(x--0.024))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  theme_get() +
+  labs(title = "Site 1") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_color_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  scale_x_continuous(breaks = seq(2, 14, by = 2)) +
+  ylim(250, 500) +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = "none") +
+  theme(strip.text.x = element_text(size = 24)) +
+  facet_wrap(~ Species_2)
+
+
+Thesis_VB_2 <- ggplot(VB_Opin, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Opin,
+              formula = y~Linf*(1-exp(-k*(x--0.024))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  theme_get() +
+  labs(title = "Site 2") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_color_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  scale_x_continuous(breaks = seq(2, 12, by = 2)) +
+  ylim(250, 500) +
+  theme(plot.title = element_text(hjust = 0.5),
+        panel.background = element_blank(),
+        axis.title.y = element_blank(),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank()) +
+  theme(strip.text.x = element_text(size = 24)) +
+  facet_wrap(~ Species_2)
+
+
+plot_grid(Thesis_VB_1, Thesis_VB_2, align = "h")
+
+
+### Sites 3/4 ----
+
+Thesis_VB_3 <- ggplot(VB_Long, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Long,
+              formula = y~Linf*(1-exp(-k*(x--0.024))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  theme_get() +
+  labs(title = "Control") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_x_continuous(breaks = seq(2, 12, by = 2)) +
+  ylim(250, 500) +
+  scale_color_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = "none") +
+  theme(strip.text.x = element_text(size = 24)) +
+  facet_wrap(~ Species_2)
+
+
+Thesis_VB_4 <- ggplot(VB_Millers, aes(y = TL, x = agecap, color = Years)) +
+  geom_point() +
+  geom_smooth(method = "nls", data = VB_Millers,
+              formula = y~Linf*(1-exp(-k*(x--0.004))),
+              method.args = list(start = c(Linf = 500, k = 0.5)),
+              se = FALSE) +
+  theme_get() +
+  labs(title = "Control") +
+  ylab("Total Length (mm)") +
+  xlab("Age") +
+  scale_color_manual(values = c("#5A966B", "#4D5D53")) +
+  theme_classic(base_size = 35) +
+  scale_x_continuous(breaks = seq(2, 12, by = 2)) +
+  ylim(250, 500) +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(),
+        axis.title.y = element_blank()) +
+  theme(strip.text.x = element_text(size = 24)) +
+  facet_wrap(~ Species_2)
+
+plot_grid(Thesis_VB_3, Thesis_VB_4, align = "h")
